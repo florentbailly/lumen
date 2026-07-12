@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen — Visiter la foi catholique</title>
+<style>
+:root{
+  --nuit:#131C3B;
+  --nuit-2:#1B2650;
+  --chartres:#2F55B4;
+  --chartres-clair:#5B7FD4;
+  --or:#C29B2C;
+  --or-clair:#E3C25C;
+  --parchemin:#FAF6EC;
+  --parchemin-2:#F1EAD8;
+  --encre:#2B2A26;
+  --pierre:#75705F;
+  --grenat:#8C2F3B;
+  --vert:#3E6B4F;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{font-family:var(--serif);background:var(--parchemin);color:var(--encre);line-height:1.65;font-size:17px}
+
+/* ---------- utilitaires ---------- */
+.eyebrow{font-family:var(--ui);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.btn{font-family:var(--ui);font-size:13px;letter-spacing:.06em;font-weight:600;border:none;cursor:pointer;padding:11px 20px;border-radius:3px;transition:background .15s,color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.btn-or{background:var(--or);color:var(--nuit)}
+.btn-or:hover{background:var(--or-clair)}
+.btn-ghost{background:transparent;color:var(--parchemin);border:1px solid rgba(250,246,236,.35)}
+.btn-ghost:hover{border-color:var(--or);color:var(--or-clair)}
+.btn-nef{background:var(--nuit);color:var(--parchemin)}
+.btn-nef:hover{background:var(--chartres)}
+.hidden{display:none!important}
+
+/* ---------- narthex (header) ---------- */
+header{background:var(--nuit);color:var(--parchemin);border-bottom:3px solid var(--or)}
+.hd-in{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:none;color:inherit;font-family:var(--serif)}
+.brand svg{display:block}
+.brand-name{font-size:22px;letter-spacing:.04em}
+.brand-sub{font-family:var(--ui);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--or-clair);display:block;margin-top:1px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-btn{font-family:var(--ui);font-size:12.5px;letter-spacing:.05em;background:none;border:none;color:rgba(250,246,236,.75);padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent}
+.nav-btn:hover{color:var(--parchemin)}
+.nav-btn.on{color:var(--or-clair);border-bottom-color:var(--or)}
+.chemin-pill{font-family:var(--ui);font-size:11.5px;background:var(--nuit-2);border:1px solid rgba(194,155,44,.5);color:var(--or-clair);padding:6px 12px;border-radius:99px;cursor:pointer}
+.chemin-pill:hover{border-color:var(--or)}
+
+/* ---------- accueil / narthex ---------- */
+.narthex{background:linear-gradient(180deg,var(--nuit) 0%,var(--nuit-2) 100%);color:var(--parchemin);padding:56px 24px 64px}
+.narthex-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
+.narthex h1{font-size:clamp(30px,4.5vw,44px);font-weight:500;line-height:1.2;letter-spacing:.01em}
+.narthex h1 em{font-style:italic;color:var(--or-clair)}
+.narthex p.lede{margin-top:18px;font-size:18px;color:rgba(250,246,236,.85);max-width:52ch}
+.narthex .eyebrow{color:var(--or-clair);margin-bottom:14px}
+.rose-wrap{text-align:center}
+.rose-legende{font-family:var(--ui);font-size:12px;color:rgba(250,246,236,.7);margin-top:10px}
+.rose-legende strong{color:var(--or-clair)}
+.petal{fill:#233163;stroke:#0C1430;stroke-width:2.5;transition:fill .6s}
+.petal.lit{fill:var(--chartres-clair)}
+.petal.lit.lieu2{fill:#B4552F}
+.petal.lit.lieu3{fill:#4F8A63}
+.oculus{fill:#233163;stroke:#0C1430;stroke-width:2.5;transition:fill .8s}
+.oculus.lit{fill:var(--or-clair)}
+.rose-glow{opacity:0;transition:opacity 1s}
+.rose-glow.on{opacity:.55}
+
+/* ---------- nef ---------- */
+main{max-width:1060px;margin:0 auto;padding:40px 24px 90px}
+.section-title{font-size:26px;font-weight:500;margin:8px 0 6px}
+.section-sub{color:var(--pierre);max-width:70ch}
+.lieux-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px}
+.lieu-card{background:#fff;border:1px solid #E4DCC6;border-top:4px solid var(--chartres);border-radius:4px;padding:24px;cursor:pointer;text-align:left;font-family:var(--serif);transition:box-shadow .15s,transform .15s}
+.lieu-card:hover{box-shadow:0 6px 18px rgba(19,28,59,.12);transform:translateY(-2px)}
+.lieu-card.l2{border-top-color:var(--grenat)}
+.lieu-card.l3{border-top-color:var(--vert)}
+.lieu-card .eyebrow{color:var(--pierre)}
+.lieu-card h3{font-size:21px;font-weight:500;margin:8px 0}
+.lieu-card p{color:var(--pierre);font-size:15.5px}
+.lieu-card .avancement{font-family:var(--ui);font-size:12px;color:var(--chartres);margin-top:14px;font-weight:600}
+.lieu-card.l2 .avancement{color:var(--grenat)}
+.lieu-card.l3 .avancement{color:var(--vert)}
+
+/* liste des modules d'un lieu */
+.mod-list{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.mod-item{background:#fff;border:1px solid #E4DCC6;border-radius:4px;padding:18px 20px;display:flex;gap:16px;align-items:center;cursor:pointer;text-align:left;font-family:var(--serif);width:100%;transition:box-shadow .15s}
+.mod-item:hover{box-shadow:0 4px 14px rgba(19,28,59,.1)}
+.mod-vitrail{width:40px;height:52px;flex:none;border-radius:20px 20px 3px 3px;border:2px solid var(--nuit);background:linear-gradient(160deg,#233163,#131C3B);position:relative}
+.mod-vitrail.fait{background:linear-gradient(160deg,var(--chartres-clair),var(--chartres))}
+.mod-vitrail.fait::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--parchemin);font-family:var(--ui);font-weight:700}
+.mod-item h4{font-size:17.5px;font-weight:500}
+.mod-item .pilier{font-family:var(--ui);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pierre);margin-top:3px}
+.retour{background:none;border:none;font-family:var(--ui);font-size:13px;color:var(--chartres);cursor:pointer;padding:0;margin-bottom:18px;font-weight:600}
+.retour:hover{text-decoration:underline}
+
+/* ---------- module ---------- */
+.mod-head{border-bottom:2px solid var(--or);padding-bottom:16px;margin-bottom:24px}
+.mod-head h2{font-size:clamp(24px,3.4vw,32px);font-weight:500;line-height:1.25}
+.mod-head .pilier-tag{display:inline-block;font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--parchemin-2);border:1px solid #E0D6BC;color:var(--pierre);padding:4px 10px;border-radius:99px;margin-top:10px}
+.profondeurs{display:flex;gap:0;border:1px solid #DED4B8;border-radius:4px;overflow:hidden;margin-bottom:26px;font-family:var(--ui)}
+.prof-tab{flex:1;background:#fff;border:none;padding:12px 8px;font-size:13px;font-weight:600;color:var(--pierre);cursor:pointer;border-right:1px solid #DED4B8}
+.prof-tab:last-child{border-right:none}
+.prof-tab.on{background:var(--nuit);color:var(--or-clair)}
+.prof-tab small{display:block;font-weight:400;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px;opacity:.75}
+.contenu{max-width:72ch}
+.contenu p{margin-bottom:16px}
+.contenu p:last-child{margin-bottom:0}
+.contenu strong{font-weight:600}
+.contenu em{font-style:italic}
+.contenu .verset{border-left:3px solid var(--or);padding:6px 0 6px 18px;margin:20px 0;font-style:italic;color:#4A4638}
+.contenu .verset .ref{display:block;font-style:normal;font-family:var(--ui);font-size:12px;color:var(--pierre);margin-top:6px}
+.contenu h5{font-family:var(--ui);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--chartres);margin:26px 0 10px}
+.contenu sup.r{font-family:var(--ui);font-size:11px;color:var(--chartres);font-weight:700;padding-left:1px;line-height:0}
+.refs{margin-top:26px;border-top:1px solid #DED4B8;padding-top:12px}
+.refs h6{font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--pierre);margin:0 0 8px;font-weight:600}
+.refs ol{margin:0 0 0 20px}
+.refs li{font-family:var(--ui);font-size:13px;color:var(--pierre);line-height:1.55;margin-bottom:3px}
+.src-item{background:#fff;border:1px solid #E4DCC6;border-left:4px solid var(--or);border-radius:3px;padding:14px 18px;margin-bottom:12px}
+.src-item .src-ref{font-weight:600}
+.src-item .src-note{color:var(--pierre);font-size:15.5px;margin-top:4px}
+.regard{background:var(--parchemin-2);border:1px solid #E0D6BC;border-radius:4px;padding:18px 20px;margin-top:30px}
+.regard .eyebrow{color:var(--grenat);margin-bottom:8px}
+.regard p{font-size:16px}
+
+/* quiz */
+.quiz{margin-top:38px;border-top:1px dashed #CFC3A0;padding-top:26px}
+.quiz h3{font-size:20px;font-weight:500;margin-bottom:4px}
+.quiz .qz-sub{color:var(--pierre);font-size:15px;margin-bottom:18px}
+.qz-q{background:#fff;border:1px solid #E4DCC6;border-radius:4px;padding:18px 20px;margin-bottom:14px}
+.qz-q p.q{font-weight:600;margin-bottom:12px}
+.qz-opt{display:block;width:100%;text-align:left;background:var(--parchemin);border:1px solid #DED4B8;border-radius:3px;padding:10px 14px;margin-bottom:8px;font-family:var(--serif);font-size:15.5px;cursor:pointer;transition:border-color .1s,background .1s}
+.qz-opt:hover{border-color:var(--chartres)}
+.qz-opt.juste{background:#EAF3EC;border-color:var(--vert);font-weight:600}
+.qz-opt.faux{background:#F6E9EA;border-color:var(--grenat)}
+.qz-opt:disabled{cursor:default}
+.qz-expl{font-size:15px;color:#4A4638;background:var(--parchemin-2);border-radius:3px;padding:10px 14px;margin-top:6px}
+.qz-fin{margin-top:20px;text-align:center;padding:22px;border:1px solid var(--or);border-radius:4px;background:linear-gradient(180deg,#FFFDF6,#FBF3DC)}
+.qz-fin p{font-size:17px}
+.qz-fin .btn{margin-top:12px}
+
+/* ---------- onboarding chemins ---------- */
+.voile{position:fixed;inset:0;background:rgba(12,17,38,.86);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.porte{background:var(--parchemin);border-top:5px solid var(--or);border-radius:6px;max-width:680px;width:100%;padding:34px 34px 30px;max-height:92vh;overflow:auto}
+.porte h2{font-size:26px;font-weight:500;margin:6px 0 8px}
+.porte>p{color:var(--pierre);margin-bottom:20px}
+.chemin-opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #DED4B8;border-radius:4px;padding:16px 18px;margin-bottom:12px;font-family:var(--serif);cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.chemin-opt:hover{border-color:var(--chartres);box-shadow:0 3px 10px rgba(19,28,59,.08)}
+.chemin-opt h4{font-size:17.5px;font-weight:600;color:var(--nuit)}
+.chemin-opt p{color:var(--pierre);font-size:15px;margin-top:4px}
+.porte .note{font-family:var(--ui);font-size:12px;color:var(--pierre);margin-top:6px}
+
+/* sources page */
+.grand-src{margin-top:26px}
+footer{background:var(--nuit);color:rgba(250,246,236,.65);font-family:var(--ui);font-size:12.5px;text-align:center;padding:22px 20px;line-height:1.7}
+footer a{color:var(--or-clair)}
+
+@media(max-width:860px){
+  .narthex-in{grid-template-columns:1fr}
+  .rose-wrap{order:-1}
+  .profondeurs{flex-direction:column}
+  .prof-tab{border-right:none;border-bottom:1px solid #DED4B8}
+  .prof-tab:last-child{border-bottom:none}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .hd-in{padding:10px 14px;gap:8px 12px}
+  .brand-name{font-size:19px}
+  .chemin-pill{margin-left:auto}
+  nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;order:3}
+  nav::-webkit-scrollbar{display:none}
+  .nav-btn{white-space:nowrap;padding:8px 10px;font-size:12px}
+  .narthex{padding:34px 18px 42px}
+  .narthex-in{gap:30px}
+  .narthex p.lede{font-size:16.5px}
+  .rose-wrap svg{max-width:200px;height:auto}
+  main{padding:26px 16px 70px}
+  .section-title{font-size:23px}
+  .lieu-card{padding:18px}
+  .mod-item{padding:14px;gap:12px}
+  .mod-vitrail{width:34px;height:44px}
+  .contenu .verset{padding-left:14px}
+  .regard{padding:14px 16px;margin-top:24px}
+  .qz-q{padding:14px}
+  .qz-opt{padding:10px 12px;font-size:15px}
+  .porte{padding:24px 18px 20px}
+  .porte h2{font-size:22px}
+  .chemin-opt{padding:13px 14px}
+  .src-item{padding:12px 14px}
+  footer{font-size:11.5px;padding:18px 14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-in">
+    <button class="brand" onclick="go('accueil')" aria-label="Accueil Lumen">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15.5" fill="none" stroke="#C29B2C" stroke-width="1.6"/>
+        <g stroke="#C29B2C" stroke-width="1.4" fill="none">
+          <path d="M17 3.5 V30.5 M3.5 17 H30.5 M7.5 7.5 L26.5 26.5 M26.5 7.5 L7.5 26.5"/>
+        </g>
+        <circle cx="17" cy="17" r="4.2" fill="#C29B2C"/>
+      </svg>
+      <span><span class="brand-name">Lumen</span><span class="brand-sub">Visiter la foi</span></span>
+    </button>
+    <nav aria-label="Navigation principale">
+      <button class="nav-btn" data-nav="accueil" onclick="go('accueil')">Accueil</button>
+      <button class="nav-btn" data-nav="lieu-0" onclick="go('lieu',0)">Ce que nous croyons</button>
+      <button class="nav-btn" data-nav="lieu-1" onclick="go('lieu',1)">Ce qui amène à croire</button>
+      <button class="nav-btn" data-nav="lieu-2" onclick="go('lieu',2)">Comment le vivre</button>
+      <button class="nav-btn" data-nav="sources" onclick="go('sources')">Sources</button>
+    </nav>
+    <button class="chemin-pill" id="cheminPill" onclick="ouvrirPorte()" title="Changer de chemin"></button>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<footer>
+  Lumen s'appuie sur les sources officielles de l'Église catholique : Écriture Sainte, <em>Catéchisme de l'Église catholique</em> (CEC),
+  conciles et encycliques — références indiquées dans chaque module.<br>
+  Textes intégraux consultables librement sur <a href="https://www.vatican.va" target="_blank" rel="noopener">vatican.va</a>.
+  Votre progression est enregistrée sur cet appareil uniquement.
+</footer>
+
+<script>
+/* ============================================================
+   DONNÉES
+============================================================ */
+const CHEMINS = {
+  curieux: {
+    nom: "Curieux",
+    titre: "Je suis athée ou agnostique, et curieux",
+    desc: "Aucune foi n'est présupposée. On vous présente ce que l'Église croit, pourquoi elle estime cela crédible, et vous jugez sur pièces.",
+    accueil: "Bienvenue. Ici, rien n'est exigé de vous — ni foi, ni pratique. Seulement la curiosité que vous avez déjà. Nous vous proposons de visiter la foi catholique comme on visite une cathédrale : en regardant ce qu'elle affirme vraiment (souvent différent de sa caricature), et sur quoi elle s'appuie. Le lieu « Ce qui amène à croire » est peut-être votre meilleure porte d'entrée."
+  },
+  questionnement: {
+    nom: "En questionnement",
+    titre: "Je suis croyant, mais je me pose des questions",
+    desc: "Vos doutes sont pris au sérieux : le mal, la fiabilité des Évangiles, les tensions avec la science, les zones d'inconfort.",
+    accueil: "Bienvenue. Douter n'est pas trahir : « Je crois ! Viens au secours de mon manque de foi ! » (Mc 9, 24) est une prière de l'Évangile. Chaque module comporte un encart « Selon votre chemin » qui aborde de front les questions difficiles, avec les réponses les plus solides que la tradition catholique ait données — sans esquive."
+  },
+  croissance: {
+    nom: "En croissance",
+    titre: "Je crois, et je veux grandir dans la foi",
+    desc: "Approfondissement doctrinal et spirituel : aux sources (CEC, conciles, encycliques), avec des pistes concrètes pour la vie quotidienne.",
+    accueil: "Bienvenue. Vous connaissez déjà la maison ; il s'agit maintenant d'en habiter toutes les pièces. Privilégiez le niveau « Aux sources » de chaque module, et le lieu « Comment le vivre » pour que la doctrine devienne prière et charité concrète. La foi grandit comme un feu : en étant transmise."
+  }
+};
+
+const LIEUX = [
+  {
+    id:"croyons", cle:"l1", couleur:"chartres",
+    titre:"Ce que nous croyons",
+    sous:"Le contenu de la foi : Dieu, Jésus-Christ, l'Esprit Saint, l'Église, la vie éternelle. Le Credo, visité pièce par pièce.",
+    modules:[] // remplis plus bas
+  },
+  {
+    id:"pourquoi", cle:"l2", couleur:"grenat",
+    titre:"Ce qui amène à croire",
+    sous:"La crédibilité de la foi : raison, histoire, témoins, science, et la question du mal. Pourquoi ce n'est pas un saut dans le vide.",
+    modules:[]
+  },
+  {
+    id:"vivre", cle:"l3", couleur:"vert",
+    titre:"Comment le vivre",
+    sous:"La foi devenue vie : grâce, prière, sacrements, morale, charité — être chrétien le lundi matin autant que le dimanche.",
+    modules:[]
+  }
+];
+</script>
+<script>
+/* ---------- LIEU 1 : CE QUE NOUS CROYONS ---------- */
+LIEUX[0].modules = [
+{
+id:"trinite", titre:"Un seul Dieu, communion d'amour : la Trinité", pilier:"Dogme",
+essentiel:`
+<p>Le christianisme ne dit pas d'abord « il existe un Être suprême ». Il dit quelque chose de beaucoup plus étonnant : <strong>Dieu est amour</strong><sup class="r">1</sup> — non pas seulement <em>aimant</em>, mais amour en lui-même, de toute éternité. Un seul Dieu, en trois personnes : le Père, le Fils et le Saint-Esprit. Non pas trois dieux, ni trois « masques » d'un même personnage, mais une unique vie divine qui est relation, don et accueil.</p>
+<p>C'est le mystère central de la foi<sup class="r">2</sup> : tout le reste — création, incarnation, Église, vie éternelle — en découle. Si Dieu est communion, alors l'homme, créé à son image<sup class="r">3</sup>, est fait <em>pour</em> la relation : avec Dieu et avec les autres. La solitude absolue n'est pas notre destination.</p>
+<p>Une image ancienne aide à entrevoir : dans tout amour véritable, il y a celui qui aime, celui qui est aimé, et l'amour qui les unit — trois, et pourtant une seule réalité vivante<sup class="r">4</sup>. Toute image a ses limites, mais celle-ci montre au moins que « un » et « trois » ne portent pas sur la même chose.</p>
+<p>Personne n'a inventé cela autour d'une table : l'Église l'a reçu de la manière dont Jésus parle du Père, promet l'Esprit, et se laisse appeler Seigneur.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>1 Jn 4, 8.</li>
+<li>Catéchisme de l'Église catholique (CEC), § 234.</li>
+<li>Gn 1, 27.</li>
+<li>S. Augustin, <em>De Trinitate</em>, livres VIII-IX.</li>
+</ol></div>`,
+approfondir:`
+<p>Le mot « Trinité » n'est pas dans la Bible, mais la réalité qu'il désigne y affleure partout : au baptême de Jésus, le Père parle, l'Esprit descend, le Fils est dans l'eau<sup class="r">1</sup> ; l'envoi final commande de baptiser « au nom du Père, et du Fils, et du Saint-Esprit »<sup class="r">2</sup>. Il a fallu trois siècles de prière, de débats et de crises pour trouver les mots justes.</p>
+<p>Deux conciles fixent le vocabulaire. À <strong>Nicée (325)</strong>, l'Église confesse que le Fils est « consubstantiel » au Père — de même nature divine, non une créature supérieure — contre l'arianisme, qui faisait de Jésus une sorte de créature sublime<sup class="r">3</sup>. À <strong>Constantinople (381)</strong>, elle confesse la pleine divinité de l'Esprit Saint<sup class="r">4</sup>. Le Credo récité chaque dimanche à la messe vient de là.</p>
+<p>La distinction clé : une seule <em>substance</em> (ce que Dieu est), trois <em>personnes</em>, distinctes uniquement par leurs relations — le Père engendre, le Fils est engendré, l'Esprit procède<sup class="r">5</sup>. Comparaison partielle mais parlante : « père » et « fils » ne désignent pas deux humanités différentes, mais deux relations au sein d'une même nature humaine. En Dieu, les personnes ne se partagent pas la divinité comme un gâteau : chacune est Dieu tout entier.</p>
+<p>Conséquence vertigineuse pour nous : la vie chrétienne n'est pas « croire des choses sur Dieu », mais être introduit <em>dans</em> cette vie d'échange — par le baptême, la grâce et la prière<sup class="r">6</sup>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Mt 3, 16-17.</li>
+<li>Mt 28, 19.</li>
+<li>Concile de Nicée (325) ; CEC 465.</li>
+<li>Concile de Constantinople (381) ; CEC 245-248.</li>
+<li>CEC 253-255.</li>
+<li>CEC 260.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 232-267", note:"Exposé complet du dogme trinitaire : révélation du Père, du Fils, de l'Esprit ; formation du dogme ; les missions divines."},
+{ref:"Symbole de Nicée-Constantinople (325/381)", note:"Le Credo de la messe : texte de référence de la foi trinitaire, commun à presque tous les chrétiens."},
+{ref:"1 Jn 4, 8-16", note:"« Dieu est amour » : la source scripturaire la plus dense sur l'être même de Dieu."},
+{ref:"Mt 28, 19", note:"La formule baptismale trinitaire donnée par Jésus lui-même."},
+{ref:"S. Augustin, De Trinitate", note:"L'analogie de l'amour : l'aimant, l'aimé, et l'amour qui les unit — lecture classique, citée par la tradition."}
+],
+regards:{
+curieux:`Vous n'avez pas à « admettre » la Trinité pour l'examiner. Notez simplement ceci : ce dogme rend cohérente l'affirmation « Dieu est amour ». Un dieu solitaire n'aurait aimé personne avant de créer — son amour dépendrait de nous. Un Dieu-communion aime de toute éternité. C'est au minimum une idée d'une grande puissance philosophique.`,
+questionnement:`« 1 = 3, c'est absurde » : l'objection est fréquente, mais elle vise une caricature. L'Église ne dit pas que Dieu est un-en-nombre et trois-en-nombre sous le même rapport : un en <em>nature</em>, trois en <em>personnes</em>. Mystère au-dessus de la raison, oui (CEC 237) ; contradiction logique, non. On ne comprend pas tout, mais on peut vérifier qu'on ne dit rien d'incohérent.`,
+croissance:`Faites de votre signe de croix une profession de foi consciente plutôt qu'un réflexe : chaque prière chrétienne est adressée <em>au Père, par le Fils, dans l'Esprit</em> (CEC 2664). Piste concrète : commencer la journée par un signe de croix lent et délibéré — c'est toute la Trinité qui est nommée sur votre corps.`
+},
+quiz:[
+{q:"Que confesse le concile de Nicée (325) ?", opts:["Que le Fils est la première des créatures","Que le Fils est consubstantiel au Père, vrai Dieu","Que l'Esprit Saint est une force impersonnelle"], a:1, ex:"Nicée répond à l'arianisme : le Fils n'est pas une créature, il est de même nature divine que le Père (CEC 465)."},
+{q:"« Un seul Dieu en trois personnes » signifie…", opts:["Trois dieux qui coopèrent","Un Dieu qui prend trois apparences successives","Une seule nature divine, trois personnes distinctes par leurs relations"], a:2, ex:"Ni trithéisme, ni modalisme : unité de substance, distinction réelle des personnes (CEC 253-254)."},
+{q:"Pourquoi la Trinité fonde-t-elle l'affirmation « Dieu est amour » ?", opts:["Parce que Dieu aime sa création depuis le Big Bang","Parce qu'en Dieu, l'amour est échange éternel entre les personnes","Parce que l'amour est le nom que l'homme donne à Dieu"], a:1, ex:"L'amour en Dieu ne commence pas avec la création : il est la vie même de la Trinité, de toute éternité."}
+]
+},
+{
+id:"incarnation", titre:"Jésus-Christ, vrai Dieu et vrai homme", pilier:"Vie de Jésus · Dogme",
+essentiel:`
+<p>Le centre du christianisme n'est pas un livre, ni une morale : c'est <strong>une personne</strong>. La foi catholique affirme que le Dieu éternel est réellement entré dans l'histoire humaine : « le Verbe s'est fait chair »<sup class="r">1</sup>. Jésus de Nazareth n'est pas un demi-dieu, ni un homme « adopté » par Dieu, ni Dieu déguisé en homme : il est <em>pleinement Dieu et pleinement homme</em>, une seule personne en deux natures<sup class="r">2</sup>.</p>
+<p>Pourquoi ? La tradition résume quatre raisons : nous sauver en nous réconciliant avec Dieu, nous faire connaître son amour, être notre modèle de sainteté, et nous rendre « participants de la nature divine »<sup class="r">3</sup>. Le philosophe Kierkegaard l'illustrait par la parabole du roi amoureux d'une humble jeune fille : s'il paraît dans son cortège, il obtiendra la crainte, jamais l'amour ; pour être aimé vraiment, il doit venir comme un serviteur — non pas déguisé, mais devenu tel<sup class="r">4</sup>.</p>
+<p>Cela change le statut de tout ce qui est humain : un corps, une fatigue, une amitié, une larme — Dieu a connu tout cela de l'intérieur. Rien d'humain ne lui est étranger, sauf le péché<sup class="r">5</sup>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Jn 1, 14.</li>
+<li>CEC 464-469.</li>
+<li>2 P 1, 4 ; CEC 457-460.</li>
+<li>S. Kierkegaard, <em>Miettes philosophiques</em>, ch. II.</li>
+<li>He 4, 15.</li>
+</ol></div>`,
+approfondir:`
+<p>Il a fallu quatre siècles pour protéger ce mystère contre les simplifications. Chaque hérésie christologique était une tentation de « réduire la voilure » : l'<strong>arianisme</strong> niait la divinité (Jésus, créature sublime — un héros, pas Dieu) ; le <strong>docétisme</strong> niait l'humanité (un corps apparent, comme un costume) ; le <strong>nestorianisme</strong> séparait trop (deux personnages juxtaposés) ; le <strong>monophysisme</strong> fusionnait trop (l'humanité absorbée dans la divinité, comme une goutte d'eau dans l'océan).</p>
+<p>Le concile de <strong>Chalcédoine (451)</strong> donne la formule d'équilibre : une seule personne, le Fils, en deux natures « sans confusion, sans changement, sans division, sans séparation »<sup class="r">1</sup>. Quatre négations — comme quatre garde-fous autour d'un mystère qu'on ne peut pas enfermer dans une définition positive.</p>
+<p>Conséquences concrètes : Jésus a une intelligence humaine qui a « grandi en sagesse »<sup class="r">2</sup>, une volonté humaine qui a librement dit oui au Père jusqu'à Gethsémani, un cœur humain qui a aimé — c'est pourquoi l'Église vénère le Sacré-Cœur<sup class="r">3</sup>. Et Marie peut être dite <em>Theotokos</em>, Mère de Dieu<sup class="r">4</sup> : une mère n'enfante pas une « nature », elle enfante <em>quelqu'un</em> — et celui qu'elle a enfanté est la personne du Fils éternel. Non qu'elle soit à l'origine de la divinité : mais la maternité porte sur la personne.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Concile de Chalcédoine (451) ; CEC 467.</li>
+<li>Lc 2, 52.</li>
+<li>CEC 470-478.</li>
+<li>Concile d'Éphèse (431) ; CEC 495.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 456-483", note:"« Pourquoi le Verbe s'est-il fait chair ? » et le dogme des deux natures, avec l'histoire des conciles."},
+{ref:"Jn 1, 1-18", note:"Le Prologue de Jean : le Verbe éternel, créateur, fait chair — la page la plus dense du Nouveau Testament."},
+{ref:"Concile de Chalcédoine (451)", note:"Définition christologique de référence : une personne, deux natures, quatre adverbes négatifs."},
+{ref:"Ph 2, 6-11", note:"L'hymne aux Philippiens : l'abaissement volontaire (kénose) du Fils, probablement un chant liturgique des années 40-50."},
+{ref:"S. Jean-Paul II, Redemptor hominis (1979)", note:"Première encyclique : le Christ révèle pleinement l'homme à lui-même."}
+],
+regards:{
+curieux:`Question honnête à se poser : si un Dieu existait et voulait se faire connaître, comment s'y prendrait-il ? Un livre tombé du ciel ? Une voix intérieure invérifiable ? La réponse chrétienne — une vie humaine, publique, datable, avec des témoins — est au moins la plus <em>vérifiable</em> des hypothèses. C'est ce qui rend le christianisme exposé à l'enquête historique, et c'est voulu.`,
+questionnement:`« Jésus, grand sage, mais Dieu ? » Le problème, c'est que les sages n'ont jamais parlé comme lui : il pardonne les péchés en son propre nom (Mc 2, 5-10), se dit maître du sabbat, s'attribue le « Je Suis » divin (Jn 8, 58). C. S. Lewis a formalisé le trilemme : menteur, fou, ou Seigneur — mais « simplement un grand moraliste » est précisément l'option que les textes ne laissent pas ouverte.`,
+croissance:`L'Incarnation continue de vous rejoindre par les réalités les plus concrètes : c'est la logique sacramentelle (de l'eau, du pain, de l'huile — parce que Dieu a pris un corps). Piste : relire lentement le Prologue de Jean (Jn 1, 1-18), un verset par jour pendant deux semaines, comme les chrétiens le firent longtemps à la fin de chaque messe.`
+},
+quiz:[
+{q:"Selon Chalcédoine (451), le Christ est…", opts:["Une personne divine ayant l'apparence d'un homme","Une personne en deux natures, sans confusion ni séparation","Deux personnes unies par une volonté commune"], a:1, ex:"La formule de Chalcédoine protège à la fois l'unité de la personne et l'intégrité des deux natures (CEC 467)."},
+{q:"Pourquoi Marie est-elle appelée « Mère de Dieu » ?", opts:["Parce qu'elle est à l'origine de la nature divine du Fils","Parce que celui qu'elle a enfanté selon la chair est la personne divine du Fils","Par piété populaire, sans fondement doctrinal"], a:1, ex:"Éphèse (431) : la maternité porte sur la personne — et cette personne est le Fils éternel (CEC 495)."},
+{q:"Parmi les raisons de l'Incarnation données par le CEC (457-460), on trouve…", opts:["Nous rendre participants de la nature divine","Prouver l'existence de Dieu aux philosophes","Fonder un État religieux"], a:0, ex:"Sauver, révéler l'amour, donner un modèle, diviniser l'homme : les quatre « pour » du CEC, dont 2 P 1, 4."}
+]
+},
+{
+id:"viejesus", titre:"La vie de Jésus : tout l'Évangile est mystère", pilier:"Vie de Jésus · Évangile",
+essentiel:`
+<p>Les Évangiles ne racontent pas une biographie complète : ils annoncent une <strong>Bonne Nouvelle</strong> (c'est le sens du mot <em>évangile</em>). Quatre témoins — Matthieu, Marc, Luc, Jean — offrent quatre portraits convergents d'une même vie : la naissance à Bethléem, trente ans de vie cachée à Nazareth, puis environ trois ans de vie publique en Galilée et en Judée, l'arrestation, la croix à Jérusalem sous Ponce Pilate, et le tombeau trouvé vide le troisième jour.</p>
+<p>Point décisif du regard catholique : <em>tout</em> dans cette vie est révélation et salut, pas seulement la croix<sup class="r">1</sup>. Mesurez la proportion : Dieu fait homme a passé environ dix fois plus d'années à l'établi de Nazareth qu'à prêcher sur les routes. Ces années silencieuses sanctifient le travail ordinaire et la vie de famille — elles disent le prix des vies obscures. De même, les miracles ne sont pas des tours de magie mais des signes du Royaume ; les repas avec les pécheurs annoncent le pardon ; la Transfiguration entrouvre la gloire.</p>
+<p>Lire l'Évangile, ce n'est donc pas s'informer sur un mort illustre : c'est rencontrer quelqu'un que l'Église croit vivant.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 512-521.</li>
+</ol></div>`,
+approfondir:`
+<p>Quelques repères pour lire intelligemment. Les trois premiers évangiles (Matthieu, Marc, Luc) sont dits <strong>synoptiques</strong> : ils partagent une trame commune. Jean, plus tardif et plus théologique, complète par de longs discours et des épisodes propres (Cana, Nicodème, Lazare). Les différences de détail entre eux, loin de discréditer le récit, sont la signature de témoignages indépendants — n'importe quel juge d'instruction le confirmerait : quatre dépositions identiques au mot près éveillent le soupçon de concertation, pas la confiance.</p>
+<p>La trame de la vie publique : le <strong>baptême</strong> au Jourdain (investiture messianique), les <strong>tentations</strong> au désert (le Messie refuse le pouvoir, le spectaculaire, la richesse — les trois raccourcis que toute vie humaine connaît), l'annonce du <strong>Royaume</strong> en paraboles, les <strong>signes</strong> (guérisons, multiplication des pains, tempête apaisée), la <strong>confession de Pierre</strong> à Césarée (« Tu es le Christ »), la montée vers Jérusalem, l'<strong>institution de l'Eucharistie</strong> au dernier repas, la Passion.</p>
+<p>Toute la vie du Christ est <em>enseignement</em> — ses silences autant que ses paroles, ses gestes autant que ses miracles<sup class="r">1</sup>. C'est pourquoi la tradition propose de « contempler les mystères » de cette vie plutôt que d'en extraire seulement des maximes morales : c'est la structure même du Rosaire, avec ses mystères joyeux, lumineux, douloureux et glorieux<sup class="r">2</sup> — un parcours complet de l'Évangile en vingt tableaux.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 561.</li>
+<li>S. Jean-Paul II, <em>Rosarium Virginis Mariae</em> (2002).</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 512-570", note:"« Les mystères de la vie du Christ » : de la naissance à l'entrée à Jérusalem, lecture théologique de chaque étape."},
+{ref:"Évangile selon saint Marc", note:"Le plus court et probablement le plus ancien (années 60-70) : idéal pour une première lecture intégrale — deux heures suffisent."},
+{ref:"Lc 1, 1-4", note:"Luc explique sa méthode : enquête auprès des témoins oculaires, souci d'exactitude — une préface d'historien antique."},
+{ref:"Dei Verbum 19 (Vatican II, 1965)", note:"L'Église affirme « sans hésitation » l'historicité des quatre Évangiles : ils transmettent fidèlement ce que Jésus a fait et enseigné."},
+{ref:"S. Jean-Paul II, Rosarium Virginis Mariae (2002)", note:"Le Rosaire comme école de contemplation des mystères du Christ ; ajout des mystères lumineux."}
+],
+regards:{
+curieux:`Conseil de méthode : lisez Marc d'une traite, comme un texte antique parmi d'autres, avant toute conclusion. Beaucoup de non-croyants découvrent avec surprise un texte sobre, abrupt, sans merveilleux décoratif, où les héros (les apôtres !) sont constamment montrés lâches ou obtus — un trait très inhabituel pour de la propagande.`,
+questionnement:`Les divergences entre évangiles vous troublent ? Distinguez le noyau (unanime : ministère en Galilée, crucifixion sous Pilate, tombeau vide, apparitions) des variations d'agencement, normales entre témoins et compatibles avec les conventions biographiques antiques. Dei Verbum 19 reconnaît que les évangélistes ont « sélectionné et synthétisé » — ce qui est le travail de tout témoin honnête.`,
+croissance:`Passez de la lecture à la contemplation : la <em>lectio divina</em> (lire, méditer, prier, contempler) ou le Rosaire médité. Piste concrète : un mystère du Rosaire par jour, en lisant d'abord le passage d'Évangile correspondant. En un mois, vous aurez traversé toute la vie du Christ en priant.`
+},
+quiz:[
+{q:"Que signifie le mot « évangile » ?", opts:["Biographie sacrée","Bonne nouvelle","Livre de sagesse"], a:1, ex:"Du grec euangelion : l'annonce joyeuse de la victoire — ici, celle de Dieu en Jésus-Christ."},
+{q:"Selon le CEC (512-521), qu'est-ce qui est « mystère » (porteur de salut) dans la vie du Christ ?", opts:["Uniquement la croix et la résurrection","Ses miracles seulement","Toute sa vie, y compris les années cachées de Nazareth"], a:2, ex:"Même le travail silencieux à Nazareth révèle et sauve : c'est la sanctification de l'ordinaire."},
+{q:"Que dit Vatican II (Dei Verbum 19) des Évangiles ?", opts:["Ce sont des légendes édifiantes","Leur historicité est affirmée sans hésitation","Seul Jean est fiable"], a:1, ex:"L'Église engage son autorité sur la fidélité historique des quatre Évangiles."}
+]
+},
+{
+id:"paques", titre:"Mort et ressuscité pour nous : le cœur du Credo", pilier:"Vie de Jésus · Dogme",
+essentiel:`
+<p>Au centre exact de la foi, un scandale et une aurore. Le scandale : Dieu fait homme meurt sur une croix, supplice d'esclave, hors de la ville, entre deux bandits. L'aurore : « il est ressuscité le troisième jour, conformément aux Écritures »<sup class="r">1</sup>. Sans cet événement, dit Paul, « notre foi est vaine »<sup class="r">2</sup> — le christianisme se saborde lui-même si Pâques n'a pas eu lieu.</p>
+<p>Que signifie la croix ? Non pas un Dieu cruel exigeant du sang, mais un Dieu qui va chercher l'homme au fond de sa nuit : Jésus prend sur lui librement, par amour, le péché et la mort qui nous séparaient de Dieu<sup class="r">3</sup>. « Nul n'a de plus grand amour que de donner sa vie pour ses amis »<sup class="r">4</sup> — comme un sauveteur qui plonge, en sachant ce qu'il en coûtera.</p>
+<p>Et la Résurrection n'est pas une réanimation : Lazare est revenu à la vie <em>pour mourir encore</em> ; le Christ, lui, entre dans une vie définitivement victorieuse de la mort — prémices de la nôtre<sup class="r">5</sup>. Non un retour en arrière, mais un passage en avant.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>1 Co 15, 4.</li>
+<li>1 Co 15, 14.</li>
+<li>CEC 599-618.</li>
+<li>Jn 15, 13.</li>
+<li>CEC 646 et 655.</li>
+</ol></div>`,
+approfondir:`
+<p>Le Credo détaille les étapes, et chacune porte un poids doctrinal. <strong>« Il a souffert sous Ponce Pilate »</strong> : la foi s'ancre dans une chronologie vérifiable, sous un préfet romain dont l'existence est confirmée par l'archéologie — une inscription à son nom a été retrouvée à Césarée en 1961<sup class="r">1</sup>. <strong>« Il est descendu aux enfers »</strong> : non l'enfer des damnés, mais le séjour des morts — le Christ rejoint tous les justes morts avant lui ; personne n'est oublié du salut<sup class="r">2</sup>.</p>
+<p><strong>« Il est ressuscité »</strong> : la foi catholique tient ensemble deux affirmations<sup class="r">3</sup>. C'est un <em>événement historique</em> par ses traces constatables — le tombeau vide, les apparitions à des témoins nommés qui se sont laissé tuer plutôt que de se dédire. Et c'est un événement qui <em>transcende</em> l'histoire : nul n'a vu l'instant de la Résurrection, et le corps du Ressuscité n'est pas simplement revenu à la vie biologique — il apparaît, mange, se laisse toucher, mais n'appartient plus au régime de la mort.</p>
+<p><strong>« Il est monté aux cieux »</strong> : l'humanité — la nôtre — est désormais introduite dans la vie même de Dieu. <strong>« Il reviendra dans la gloire »</strong> : l'histoire a un sens et un terme ; le mal n'aura pas le dernier mot. La liturgie condense tout cela dans l'acclamation de chaque messe : <em>« Nous annonçons ta mort, Seigneur Jésus, nous proclamons ta résurrection, nous attendons ta venue dans la gloire. »</em></p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Inscription de Pilate, Césarée maritime (découverte en 1961).</li>
+<li>CEC 632-635.</li>
+<li>CEC 639-647.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 595-667", note:"De la Passion à l'Ascension : lecture doctrinale complète du mystère pascal."},
+{ref:"1 Co 15, 1-19", note:"Le plus ancien credo chrétien (années 30) et l'argument de Paul : sans résurrection, foi vaine."},
+{ref:"Récits de la Passion (Mt 26-27 ; Mc 14-15 ; Lc 22-23 ; Jn 18-19)", note:"Les quatre récits, remarquablement convergents sur la trame, à lire en parallèle pendant la Semaine sainte."},
+{ref:"CEC 599-605", note:"La mort du Christ dans le dessein de Dieu : ni fatalité ni vengeance divine, mais amour qui s'offre."},
+{ref:"Benoît XVI, Jésus de Nazareth, t. II (2011)", note:"Non magistériel mais éclairant : le pape théologien examine Passion et Résurrection avec les outils de l'exégèse."}
+],
+regards:{
+curieux:`Retenez au moins ceci : le christianisme est la seule grande religion qui se déclare <em>réfutable</em>. Paul écrit noir sur blanc que si le Christ n'est pas ressuscité, tout s'effondre (1 Co 15, 14-17). Une croyance qui désigne elle-même son point de falsification mérite qu'on examine le dossier — c'est l'objet du lieu « Ce qui amène à croire ».`,
+questionnement:`« Un Dieu qui exige la mort de son Fils, c'est monstrueux » — l'Église est d'accord avec vous : cette lecture est fausse. Le CEC (603-605) écarte l'idée d'un Père punisseur : c'est la Trinité entière qui décide de sauver, et le Fils qui s'offre <em>librement</em>. La croix ne révèle pas la colère de Dieu contre Jésus, mais l'amour de Dieu descendu jusque dans notre pire.`,
+croissance:`Le mystère pascal n'est pas un souvenir : chaque messe le rend présent (CEC 1364), et chaque épreuve offerte y participe (Col 1, 24). Piste : vivre le triduum pascal (jeudi saint, vendredi saint, vigile de Pâques) en entier au moins une fois — c'est la matrice de toute l'année liturgique et le sommet de la vie chrétienne.`
+},
+quiz:[
+{q:"Pourquoi Paul dit-il que sans la Résurrection « notre foi est vaine » ?", opts:["Parce que la morale de Jésus serait fausse","Parce que tout le christianisme repose sur cet événement","Parce que la Bible perdrait son autorité littéraire"], a:1, ex:"1 Co 15, 14 : le christianisme n'est pas d'abord une sagesse mais l'annonce d'un événement — s'il n'a pas eu lieu, tout tombe."},
+{q:"La Résurrection est-elle une « réanimation » comme celle de Lazare ?", opts:["Oui, exactement la même chose","Non : le Christ entre dans une vie définitivement victorieuse de la mort","Non : elle est purement symbolique"], a:1, ex:"Lazare est revenu à la vie mortelle ; le Ressuscité n'appartient plus au régime de la mort (CEC 646)."},
+{q:"Que signifie « descendu aux enfers » dans le Credo ?", opts:["Le Christ a rejoint les damnés pour toujours","Le Christ a rejoint le séjour des morts pour libérer les justes","C'est une image poétique sans contenu"], a:1, ex:"Le salut atteint même ceux qui sont morts avant le Christ : nul n'est hors de portée (CEC 632-635)."}
+]
+},
+{
+id:"eglise", titre:"L'Esprit Saint, l'Église et la vie du monde à venir", pilier:"Dogme · Grâce",
+essentiel:`
+<p>Le Christ n'a pas laissé un livre : il a laissé un <strong>groupe de témoins</strong> et leur a envoyé son Esprit. À la Pentecôte, l'Esprit Saint — troisième personne de la Trinité, non une vague énergie — transforme des pêcheurs apeurés en apôtres qui traversent l'Empire. L'Église naît là : non un club d'admirateurs de Jésus, mais son <em>Corps</em>, animé par son Esprit<sup class="r">1</sup>. La différence est vitale : un club survit à son fondateur par ses statuts ; un corps ne vit que si sa tête est vivante.</p>
+<p>Le Credo lui donne quatre notes : <strong>une</strong> (un seul Seigneur, une seule foi), <strong>sainte</strong> (par son fondateur et ses moyens — non par ses membres, pécheurs et pardonnés), <strong>catholique</strong> (universelle : pour tous, partout), <strong>apostolique</strong> (bâtie sur les apôtres, dont les évêques sont les successeurs).</p>
+<p>Et le Credo s'achève sur l'horizon : résurrection de la chair et vie éternelle. Le christianisme ne promet pas la survie d'une âme évadée du corps, mais la résurrection de la personne entière, dans un monde renouvelé<sup class="r">2</sup>. La destination n'est pas un nuage : c'est une création transfigurée.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 787-795.</li>
+<li>CEC 988-1050.</li>
+</ol></div>`,
+approfondir:`
+<p><strong>L'Esprit Saint</strong> agit dès la création et parle « par les prophètes », mais il est pleinement révélé à la Pentecôte. Il est l'artisan intérieur de toute la vie chrétienne : c'est lui qui fait dire « Jésus est Seigneur »<sup class="r">1</sup>, lui qui prie en nous<sup class="r">2</sup>, lui qui sanctifie par les sacrements. Ses sept dons — sagesse, intelligence, conseil, force, science, piété, crainte de Dieu — équipent le baptisé<sup class="r">3</sup>.</p>
+<p><strong>L'Église</strong> est à la fois visible (institution, hiérarchie, sacrements) et invisible (communion de grâce) — comme le Christ est humain et divin ; Vatican II parle d'une « unique réalité complexe »<sup class="r">4</sup>. Elle comprend les fidèles sur terre, les défunts en purification, et les saints dans la gloire : c'est la <em>communion des saints</em>, qui fait que prier pour les morts et demander l'intercession des saints a du sens<sup class="r">5</sup> — comme on demande à un ami de prier pour soi, sauf que ces amis-là sont arrivés au but. Le pape, successeur de Pierre, est « principe perpétuel et visible d'unité ».</p>
+<p><strong>Les fins dernières</strong> : à la mort, jugement particulier ; puis ciel (communion parfaite avec Dieu — la « vision béatifique »), purgatoire ou enfer. Le <strong>purgatoire</strong> n'est ni une seconde chance ni un mini-enfer : c'est la purification finale de ceux qui meurent dans l'amitié de Dieu<sup class="r">6</sup> — moins une salle d'attente pénale qu'un vestibule où l'on achève de se rendre présentable pour la noce. L'<strong>enfer</strong> est l'auto-exclusion définitive de celui qui refuse l'amour jusqu'au bout<sup class="r">7</sup> — l'Église canonise des saints mais n'a jamais déclaré personne damné. À la fin des temps : résurrection de tous, jugement dernier, « cieux nouveaux et terre nouvelle ».</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>1 Co 12, 3.</li>
+<li>Rm 8, 26.</li>
+<li>CEC 1830-1831.</li>
+<li>Lumen gentium 8 (Vatican II, 1964).</li>
+<li>CEC 946-962.</li>
+<li>CEC 1030-1032.</li>
+<li>CEC 1033-1037.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 683-747", note:"L'Esprit Saint : ses noms, ses symboles, son œuvre dans l'histoire du salut."},
+{ref:"CEC 748-975", note:"L'Église : mystère, peuple de Dieu, corps du Christ, notes, hiérarchie, communion des saints, Marie."},
+{ref:"CEC 988-1065", note:"Résurrection de la chair, mort, ciel, purgatoire, enfer, jugement, espérance des cieux nouveaux."},
+{ref:"Lumen gentium (Vatican II, 1964)", note:"La constitution dogmatique sur l'Église : le texte majeur du XXᵉ siècle sur sa nature et sa mission."},
+{ref:"Ac 2", note:"La Pentecôte et la première communauté : lire ce chapitre, c'est voir l'Église naître."}
+],
+regards:{
+curieux:`Objection classique : « Jésus oui, l'Église non. » Mais historiquement, il n'y a jamais eu de Jésus sans communauté : les Évangiles eux-mêmes sont des textes d'Église, écrits, conservés et transmis par elle. Refuser l'Église en gardant Jésus, c'est garder le message en récusant les seuls messagers qui nous l'ont fait parvenir — position au moins inconfortable.`,
+questionnement:`Les scandales et les péchés des hommes d'Église sont réels et l'Église elle-même les nomme (Jean-Paul II a demandé pardon publiquement en 2000). Le Credo ne dit pas « je crois que les clercs sont saints » mais que l'Église est sainte <em>par sa source et ses moyens</em> — sacrements, Écriture, grâce — qui restent efficaces même portés par des mains indignes (CEC 827 : l'Église « enferme des pécheurs en son propre sein »).`,
+croissance:`La communion des saints est une ressource concrète, pas une abstraction : choisissez un saint « compagnon de route » dont la vie parle à la vôtre, lisez-en une biographie sérieuse, demandez son intercession. Et priez pour vos défunts : c'est l'un des plus anciens réflexes chrétiens (2 M 12, 46), et l'une des formes les plus pures de l'amour gratuit.`
+},
+quiz:[
+{q:"Les quatre « notes » de l'Église dans le Credo sont…", opts:["Une, sainte, catholique, apostolique","Ancienne, romaine, universelle, hiérarchique","Visible, invisible, militante, triomphante"], a:0, ex:"Ces quatre caractéristiques, don du Christ, sont confessées dans le Credo de Nicée-Constantinople (CEC 811)."},
+{q:"Le purgatoire est…", opts:["Une seconde chance pour les damnés","La purification finale de ceux qui meurent dans l'amitié de Dieu","Un lieu inventé au Moyen Âge sans racine scripturaire"], a:1, ex:"Il concerne uniquement les sauvés ; la prière pour les morts est attestée dès 2 M 12, 46 (CEC 1030-1032)."},
+{q:"Que promet le Credo à la fin des temps ?", opts:["La survie des âmes dans un au-delà immatériel","La résurrection de la chair et un monde renouvelé","La réincarnation des justes"], a:1, ex:"L'espérance chrétienne porte sur la personne entière, corps compris, et sur la création transfigurée (CEC 988-1050)."}
+]
+}
+];
+</script>
+<script>
+/* ---------- LIEU 2 : CE QUI AMÈNE À CROIRE ---------- */
+LIEUX[1].modules = [
+{
+id:"foiraison", titre:"Foi et raison : les deux ailes", pilier:"Dogme",
+essentiel:`
+<p>« La foi et la raison sont comme les deux ailes qui permettent à l'esprit humain de s'élever vers la contemplation de la vérité »<sup class="r">1</sup>. Position officielle et constante de l'Église : croire n'est pas renoncer à penser.</p>
+<p>Deux affirmations dogmatiques la fondent. D'abord, <strong>l'existence de Dieu peut être connue avec certitude par la raison naturelle</strong>, à partir du monde créé<sup class="r">2</sup> — avant toute foi. Ensuite, il ne peut jamais y avoir de <strong>vrai désaccord entre foi et raison</strong>, car Dieu est la source des deux : quand un conflit apparaît, c'est qu'on a mal fait la science, ou mal compris la foi<sup class="r">3</sup>.</p>
+<p>La foi n'est donc pas « croire sans preuves » : c'est faire confiance à un témoin — Dieu qui se révèle — après avoir vérifié que cette confiance est raisonnable. Comme dans les grandes décisions humaines : on épouse quelqu'un, on s'engage avec un associé, sur des raisons solides mais sans théorème — ni démonstration mathématique, ni pari aveugle.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>S. Jean-Paul II, <em>Fides et ratio</em> (1998), § 1 — la première phrase de l'encyclique.</li>
+<li>Concile Vatican I, <em>Dei Filius</em> (1870) ; CEC 36.</li>
+<li>CEC 159.</li>
+</ol></div>`,
+approfondir:`
+<p>Quelles sont ces « voies d'accès » rationnelles à Dieu<sup class="r">1</sup> ? La tradition — de saint Paul<sup class="r">2</sup> à saint Thomas d'Aquin — part de deux points de départ. <strong>Le monde</strong> : son existence même (pourquoi y a-t-il quelque chose plutôt que rien ? — ajouter des objets à l'inventaire du monde n'explique jamais qu'il y ait un inventaire), sa contingence (rien en lui n'explique qu'il soit), son ordre intelligible. Einstein s'en étonnait à sa manière : la chose la plus incompréhensible, disait-il en substance, c'est que le monde soit compréhensible. <strong>L'homme</strong> : l'ouverture à la vérité et à la beauté, le sens du bien moral, la voix de la conscience, le désir d'infini qu'aucun bien fini ne comble — chacun a fait l'expérience d'obtenir enfin ce qu'il désirait et de désirer déjà autre chose.</p>
+<p>Les « cinq voies » de Thomas d'Aquin formalisent cela<sup class="r">3</sup> : tout mouvement, toute causalité, toute contingence, tout degré de perfection, toute finalité renvoient à une source première que « tous nomment Dieu ». Ce ne sont pas des preuves qui contraindraient comme 2+2=4, mais des <em>arguments convergents et probants</em><sup class="r">4</sup> — du même type que ceux qui fondent nos certitudes historiques ou judiciaires : nul n'a « démontré » l'existence de Charlemagne au sens mathématique, et nul n'en doute raisonnablement.</p>
+<p>Ce que la raison seule ne peut pas atteindre : la vie intime de Dieu (Trinité), son dessein de salut, l'Incarnation. Là, il faut que Dieu parle — c'est la Révélation, et la foi est la réponse raisonnable à cette parole. Dieu donne d'ailleurs des « signes extérieurs » de crédibilité, miracles et prophéties, pour que l'assentiment soit « conforme à la raison »<sup class="r">5</sup>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 31-35.</li>
+<li>Rm 1, 19-20.</li>
+<li>S. Thomas d'Aquin, <em>Somme théologique</em>, Ia, q. 2, a. 3.</li>
+<li>CEC 31.</li>
+<li>CEC 50 et 154-156.</li>
+</ol></div>`,
+sources:[
+{ref:"S. Jean-Paul II, Fides et ratio (1998)", note:"L'encyclique de référence sur les rapports foi-raison : ni fidéisme, ni rationalisme."},
+{ref:"CEC 31-38", note:"Les voies d'accès à la connaissance de Dieu : le monde et la personne humaine."},
+{ref:"CEC 153-165", note:"Ce qu'est l'acte de foi : libre, raisonnable, certain, appuyé sur des motifs de crédibilité."},
+{ref:"Vatican I, Dei Filius (1870)", note:"Définition dogmatique : Dieu connaissable par la raison naturelle ; impossibilité d'un vrai conflit foi/raison."},
+{ref:"S. Thomas d'Aquin, Somme théologique, Ia, q. 2", note:"Les cinq voies : le monument de la théologie naturelle."}
+],
+regards:{
+curieux:`Vous n'êtes pas sommé de croire : l'Église elle-même condamne la foi forcée (Dignitatis humanae, 1965 : nul ne peut être contraint en matière religieuse). La démarche proposée est celle d'un dossier : arguments philosophiques, témoignages historiques, signes. Prenez l'argument qui vous résiste le plus — souvent la contingence : pourquoi quelque chose plutôt que rien ? — et travaillez-le honnêtement des deux côtés.`,
+questionnement:`Si votre foi vacille devant une objection intellectuelle, réjouissez-vous à moitié : c'est le signe que votre foi cherche à comprendre — la définition même de la théologie selon saint Anselme, <em>fides quaerens intellectum</em>. Une foi qui a traversé une objection est plus solide qu'une foi qui l'a évitée. Le doute méthodique n'est pas le doute volontaire (CEC 2088 les distingue).`,
+croissance:`Nourrissez l'intelligence de la foi : elle protège la ferveur des intempéries. Piste : lire Fides et ratio (une heure), puis un chapitre de la Somme en français moderne. Et apprenez à donner « raison de l'espérance qui est en vous, avec douceur et respect » (1 P 3, 15) — l'apologétique est un service de charité intellectuelle.`
+},
+quiz:[
+{q:"Que définit Vatican I (Dei Filius) sur la connaissance de Dieu ?", opts:["Dieu ne peut être connu que par la foi","L'existence de Dieu peut être connue avec certitude par la raison naturelle","Dieu est une hypothèse indémontrable"], a:1, ex:"C'est un dogme : la raison, partant du créé, peut atteindre avec certitude l'existence du Créateur (CEC 36)."},
+{q:"Selon l'Église, un vrai conflit entre foi et science est…", opts:["Fréquent et inévitable","Impossible, car Dieu est source des deux vérités","Toujours tranché en faveur de la foi"], a:1, ex:"Si conflit apparent il y a, c'est la science ou l'interprétation de la foi qui a fauté quelque part (CEC 159)."},
+{q:"La foi catholique se définit comme…", opts:["Un saut irrationnel dans le vide","Une confiance raisonnable en Dieu qui se révèle, appuyée sur des signes","Une émotion religieuse intense"], a:1, ex:"L'assentiment de foi doit être « conforme à la raison » : Dieu donne des motifs de crédibilité (CEC 156)."}
+]
+},
+{
+id:"fiabilite", titre:"Peut-on faire confiance aux Évangiles ?", pilier:"Vie de Jésus · Évangile",
+essentiel:`
+<p>Question préalable à tout le reste : les Évangiles sont-ils des sources sérieuses, ou des légendes tardives ? Quelques faits que la recherche — croyante ou non — admet largement.</p>
+<p><strong>L'existence de Jésus</strong> n'est pas douteuse : outre les sources chrétiennes, il est mentionné par des auteurs païens et juifs du Iᵉʳ et du début du IIᵉ siècle — Tacite, Pline le Jeune, Flavius Josèphe<sup class="r">1</sup>. La position « Jésus n'a jamais existé » est marginale dans la recherche universitaire, y compris athée.</p>
+<p><strong>Les dates</strong> : les lettres de Paul sont écrites vers 50-60, soit 20 à 30 ans après les faits — et elles citent des formules de foi encore plus anciennes, dont un credo daté par la plupart des exégètes des années 30<sup class="r">2</sup>. Les Évangiles suivent entre ~65 et ~100, du vivant de témoins directs.</p>
+<p><strong>La transmission</strong> : plus de 5 000 manuscrits grecs anciens, des fragments dès le IIᵉ siècle<sup class="r">3</sup>. Aucun texte antique n'est mieux attesté. Point de comparaison : la <em>Guerre des Gaules</em> de César nous parvient par une poignée de copies dont la plus ancienne est postérieure de neuf siècles à l'original — sans que nul historien n'en doute.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Tacite, <em>Annales</em>, XV, 44 ; Pline le Jeune, <em>Lettres</em>, X, 96 ; Flavius Josèphe, <em>Antiquités juives</em>, XX, 200.</li>
+<li>1 Co 15, 3-7.</li>
+<li>Papyrus P52 (fragment de Jean, vers 125).</li>
+</ol></div>`,
+approfondir:`
+<p>Les historiens utilisent des <strong>critères d'authenticité</strong>, et les Évangiles y répondent remarquablement. Le <em>critère d'embarras</em> : on n'invente pas ce qui dessert la cause — or les textes montrent Pierre reniant, les apôtres fuyant, Jésus baptisé par Jean (position inconfortable), des <em>femmes</em> premières témoins du tombeau vide alors que leur témoignage était juridiquement déprécié à l'époque. Imaginez un parti politique rédigeant lui-même une histoire officielle où tous ses fondateurs sont montrés lâches au moment décisif : ce n'est pas ainsi qu'on fabrique une propagande. Le <em>critère d'attestation multiple</em> : un fait rapporté par des sources indépendantes (Marc, la source des paroles dite « Q », Jean, Paul) gagne en solidité — c'est le cas de la crucifixion, des repas avec les pécheurs, de la multiplication des pains.</p>
+<p>La <em>couleur locale</em> est juste : noms propres conformes aux fréquences onomastiques de la Palestine du Iᵉʳ siècle<sup class="r">1</sup>, topographie exacte — la piscine de Bethesda « à cinq portiques », longtemps jugée légendaire, a été retrouvée par l'archéologie —, coutumes, monnaies, procédure romaine. Les fabricants de légendes du IIᵉ siècle (voir les évangiles apocryphes, réellement légendaires ceux-là) échouent précisément sur ces détails.</p>
+<p>Position de l'Église : les Évangiles transmettent « fidèlement » ce que Jésus a fait et enseigné, à travers trois étapes — la vie de Jésus, la prédication apostolique, la rédaction par les évangélistes qui ont sélectionné et synthétisé<sup class="r">2</sup>. La foi n'exige pas des transcriptions sténographiques : elle affirme des témoins véridiques. Nuance qui désamorce la plupart des « contradictions » alléguées.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>R. Bauckham, <em>Jesus and the Eyewitnesses</em> (2006).</li>
+<li>Dei Verbum 19 (Vatican II, 1965).</li>
+</ol></div>`,
+sources:[
+{ref:"Dei Verbum (Vatican II, 1965), § 7-13 et 19", note:"Doctrine catholique de la Révélation, de l'inspiration et de l'historicité des Évangiles."},
+{ref:"CEC 101-141", note:"L'Écriture Sainte : inspiration, vérité, canon, interprétation dans l'Église, sens de l'Écriture."},
+{ref:"1 Co 15, 3-7", note:"Credo primitif « reçu et transmis » par Paul : la plus ancienne strate documentaire du christianisme (années 30)."},
+{ref:"Tacite, Annales XV, 44", note:"Source romaine hostile confirmant l'exécution de « Christus » sous Ponce Pilate."},
+{ref:"Commission biblique pontificale, L'interprétation de la Bible dans l'Église (1993)", note:"L'Église valide les méthodes historico-critiques tout en refusant leurs présupposés matérialistes."}
+],
+regards:{
+curieux:`Défi loyal : appliquez aux Évangiles les mêmes standards qu'aux autres textes antiques — ni plus indulgents, ni plus sévères. La Vie d'Alexandre par Plutarque, écrite 400 ans après les faits, est utilisée sans état d'âme par les historiens. Les Évangiles : 35 à 70 ans, témoins vivants, manuscrits massifs. Le scepticisme radical à leur seul égard est un deux-poids-deux-mesures.`,
+questionnement:`« On a bien pu tout réécrire au fil des copies » : c'est vérifiable, et vérifié. Avec des milliers de manuscrits comparés (critique textuelle), les variantes sont massivement mineures (orthographe, ordre des mots) et aucune ne touche un point de doctrine. Paradoxalement, l'abondance des copies rend la falsification globale <em>impossible</em> : on ne peut pas rappeler des milliers d'exemplaires disséminés sur trois continents.`,
+croissance:`Approfondir la Parole avec l'Église : Dei Verbum 25 recommande à tous les fidèles la lecture fréquente de l'Écriture — « ignorer les Écritures, c'est ignorer le Christ » (saint Jérôme). Piste : une Bible d'étude catholique (notes de la Bible de Jérusalem ou de la TOB) et la liturgie des heures, qui fait prier l'Écriture elle-même.`
+},
+quiz:[
+{q:"Le credo cité en 1 Co 15, 3-7 est daté par la plupart des exégètes…", opts:["Des années 30, quelques années après les faits","De l'an 150 environ","Du IVᵉ siècle, après Constantin"], a:0, ex:"Paul dit l'avoir « reçu » : formule déjà fixée quand il devient chrétien (~33-36). C'est un document exceptionnellement précoce."},
+{q:"Le « critère d'embarras » consiste à…", opts:["Rejeter les passages gênants","Considérer comme probablement authentique ce qui dessert la cause du texte","Comparer avec les évangiles apocryphes"], a:1, ex:"Le reniement de Pierre ou les femmes au tombeau : on n'invente pas ce qui affaiblit son propre camp."},
+{q:"Que dit l'Église des méthodes historico-critiques appliquées à la Bible ?", opts:["Elle les interdit","Elle les valide comme outils, en refusant les présupposés qui excluent Dieu a priori","Elle les juge inutiles"], a:1, ex:"Commission biblique 1993 : la méthode est légitime et féconde ; c'est le matérialisme méthodologique érigé en dogme qui est refusé."}
+]
+},
+{
+id:"enquetepaques", titre:"La Résurrection : examiner le dossier", pilier:"Vie de Jésus",
+essentiel:`
+<p>Puisque tout repose sur Pâques<sup class="r">1</sup>, examinons le dossier comme un enquêteur. Trois faits sont admis par la quasi-totalité des historiens du christianisme ancien, croyants ou non :</p>
+<p><strong>1. Jésus est mort crucifié</strong> sous Ponce Pilate — attesté par sources chrétiennes, romaines et juives<sup class="r">2</sup>. <strong>2. Le tombeau a été trouvé vide</strong> — indice fort : la prédication de la résurrection commence <em>à Jérusalem même</em>, où il suffisait d'exhiber le corps pour tout arrêter ; et la polémique juive ancienne (« les disciples ont volé le corps »)<sup class="r">3</sup> <em>présuppose</em> le tombeau vide au lieu de le nier — comme un accusé qui explique pourquoi le coffre est vide admet, ce faisant, qu'il est vide. <strong>3. Des individus et des groupes</strong> — dont des sceptiques (Jacques, frère de Jésus) et un persécuteur (Paul) — ont eu des expériences qu'ils ont tenues pour des rencontres avec Jésus vivant, et en sont morts plutôt que de se rétracter.</p>
+<p>La question n'est donc pas « faut-il croire aveuglément ? » mais : <strong>quelle est la meilleure explication de ces trois faits ?</strong></p>
+<div class="refs"><h6>Références</h6><ol>
+<li>1 Co 15, 14.</li>
+<li>Tacite, <em>Annales</em>, XV, 44.</li>
+<li>Mt 28, 11-15.</li>
+</ol></div>`,
+approfondir:`
+<p>Passons en revue les hypothèses alternatives, toutes anciennes, toutes réexaminées.</p>
+<p><strong>Vol du corps par les disciples</strong> : explique le tombeau vide, pas les apparitions — et surtout pas le martyre. Des hommes meurent pour des convictions erronées, jamais à plusieurs, sur des décennies, pour ce qu'ils <em>savent</em> être leur propre mensonge, sans qu'aucun des conjurés ne craque : l'histoire des complots enseigne au contraire que les conjurés parlent, surtout sous la menace. <strong>Mort apparente</strong> : un crucifié romain achevé par des professionnels, exsangue, qui déplacerait seul une pierre de plusieurs centaines de kilos et convaincrait ses disciples qu'il est le Vainqueur de la mort ? L'hypothèse a été abandonnée dès le XIXᵉ siècle, y compris par les critiques rationalistes<sup class="r">1</sup>. <strong>Hallucinations</strong> : les hallucinations sont individuelles et subjectives ; or les sources parlent d'apparitions à des groupes — les Douze, « plus de cinq cents frères à la fois »<sup class="r">2</sup> —, en des lieux et temps divers, à des personnes non disposées à croire (Paul !). Et une hallucination n'aurait pas vidé le tombeau. <strong>Légende tardive</strong> : impossible chronologiquement — le credo de 1 Co 15 date des années 30 ; les légendes ont besoin de générations, pas de mois.</p>
+<p>Autre donnée têtue : la <strong>transformation</strong>. Des Juifs pieux déplacent le jour sacré du sabbat au dimanche, adorent un crucifié — un supplicié que leur propre Loi déclarait maudit<sup class="r">3</sup> —, abandonnent tout : mutation religieuse sans équivalent documenté, qui appelle une cause proportionnée. La foi catholique note honnêtement que les disciples eux-mêmes furent les premiers incrédules : la foi pascale est née <em>contre</em> leurs attentes, « sous l'action de la grâce divine, de l'expérience directe de la réalité de Jésus ressuscité »<sup class="r">4</sup>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>D. F. Strauss, critique rationaliste du XIXᵉ siècle, jugeait lui-même l'hypothèse intenable.</li>
+<li>1 Co 15, 6.</li>
+<li>Dt 21, 23.</li>
+<li>CEC 643-644.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 638-658", note:"La Résurrection : événement historique et transcendant ; le tombeau vide ; les apparitions ; sens théologique."},
+{ref:"1 Co 15, 3-8", note:"Liste des témoins, dont « plus de cinq cents frères à la fois » — la plupart encore vivants quand Paul écrit : invitation à vérifier."},
+{ref:"Récits pascals (Mt 28 ; Mc 16 ; Lc 24 ; Jn 20-21)", note:"Les quatre finales : divergentes dans le détail (signe d'indépendance), unanimes sur le tombeau vide et les apparitions."},
+{ref:"Ac 1-5", note:"La prédication commence à Jérusalem, à quelques centaines de mètres du tombeau, sept semaines après."},
+{ref:"Mt 28, 11-15", note:"La contre-explication juive contemporaine (vol du corps) : un adversaire qui concède le tombeau vide."}
+],
+regards:{
+curieux:`Méthode proposée : n'exigez pas plus, mais pas moins, que pour n'importe quel fait ancien. Écartez d'abord toute conclusion, listez les données (mort, tombeau vide, expériences des témoins, transformation, naissance de l'Église), puis évaluez chaque hypothèse à trois critères : pouvoir explicatif, portée, absence d'ad hoc. Beaucoup d'enquêteurs sceptiques (Frank Morison, auteur de « Qui a déplacé la pierre ? ») sont entrés dans ce dossier pour le démonter, et en sont sortis convaincus.`,
+questionnement:`« Les miracles sont impossibles, donc il y a forcément une autre explication » : remarquez que ce n'est pas une conclusion de l'enquête, c'est un présupposé posé <em>avant</em> elle. Si Dieu existe, un miracle est possible ; en exclure la possibilité a priori, c'est supposer résolu ce qui est en question. La démarche honnête laisse les faits peser — et ils pèsent.`,
+croissance:`La certitude pascale doit irriguer votre espérance concrète : chaque dimanche est une « petite Pâque » (CEC 1166), chaque funéraille chrétienne une profession de foi en la résurrection. Piste : relire Lc 24 (Emmaüs) en y reconnaissant la structure de la messe — Écritures expliquées, pain rompu, yeux ouverts — et communier dimanche prochain avec cette conscience-là.`
+},
+quiz:[
+{q:"Pourquoi le tombeau vide est-il difficile à contester historiquement ?", opts:["Parce que tous les manuscrits l'affirment","Parce que la prédication naît à Jérusalem même, et que la polémique adverse le présuppose","Parce que l'archéologie a retrouvé le linceul"], a:1, ex:"Exhiber le corps aurait suffi à tuer le mouvement ; accuser les disciples de vol, c'est admettre que le tombeau était vide."},
+{q:"Contre l'hypothèse des hallucinations, on note que…", opts:["Les apparitions sont collectives, répétées, et touchent des sceptiques","Les disciples étaient trop pieux pour halluciner","Les hallucinations n'existaient pas dans l'Antiquité"], a:0, ex:"Groupes entiers, lieux et moments divers, un persécuteur (Paul) : le profil ne correspond pas — et le tombeau resterait à expliquer."},
+{q:"Que reconnaît le CEC (643-644) sur les disciples ?", opts:["Ils attendaient la résurrection avec confiance","Ils furent d'abord incrédules et ébranlés","Ils ont inventé le récit pour consoler les foules"], a:1, ex:"La foi pascale naît contre leurs attentes : les textes multiplient les mentions de doute, de peur, de non-reconnaissance."}
+]
+},
+{
+id:"mal", titre:"Si Dieu est bon, pourquoi le mal ?", pilier:"Grâce",
+essentiel:`
+<p>C'est l'objection la plus sérieuse — l'Église le dit elle-même : « à cette question aussi douloureuse que mystérieuse, aucune réponse rapide ne suffira »<sup class="r">1</sup>. Le christianisme ne propose pas une explication qui dissoudrait le scandale, mais un ensemble de lumières et, surtout, un acte de Dieu.</p>
+<p>Les lumières : Dieu a voulu des créatures <strong>libres</strong>, capables d'aimer — donc capables de refuser ; le mal moral entre dans le monde par ce refus, non par la volonté de Dieu<sup class="r">2</sup>. Dieu ne cause jamais le mal, mais il le <em>permet</em>, parce qu'il est assez puissant et bon pour en tirer un bien<sup class="r">3</sup> — vérité que l'on ne voit souvent qu'après coup. L'Écriture en donne le cas d'école : Joseph, vendu par ses frères, devenu leur sauveur pendant la famine, leur dit à la fin : « le mal que vous aviez voulu me faire, Dieu l'a tourné en bien »<sup class="r">4</sup>.</p>
+<p>Mais la réponse centrale n'est pas un argument : c'est <strong>la croix</strong>. À la question « où est Dieu quand on souffre ? », le christianisme répond : sur la croix, en train de souffrir avec nous et pour nous. Aucune autre vision du monde ne place Dieu <em>à cet endroit-là</em>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 309.</li>
+<li>CEC 311.</li>
+<li>CEC 312.</li>
+<li>Gn 50, 20.</li>
+</ol></div>`,
+approfondir:`
+<p>Distinguons pour penser juste. Le <strong>mal moral</strong> (le péché : cruauté, mensonge, injustice) a une cause claire : la liberté créée qui se détourne. Dieu le permet « par respect » pour la liberté sans laquelle nul amour n'est possible<sup class="r">1</sup> — un amour programmé n'est pas un amour, pas plus qu'un aveu obtenu sous la contrainte n'est un aveu. Le <strong>mal physique</strong> (maladie, catastrophes) tient au statut d'une création « en état de cheminement » vers sa perfection, non encore achevée<sup class="r">2</sup> — et la foi ajoute que la création elle-même est blessée par le péché et « gémit dans les douleurs de l'enfantement »<sup class="r">3</sup>.</p>
+<p>Réponses insuffisantes, écartées par la foi catholique : le mal comme illusion (il est terriblement réel), le mal comme punition individuelle systématique — Jésus le récuse explicitement devant l'aveugle-né et les victimes d'un accident de son temps, la tour de Siloé<sup class="r">4</sup> —, le dualisme d'un dieu mauvais rival. Saint Augustin enseigne que le mal n'est pas une substance mais une <em>privation</em> du bien<sup class="r">5</sup> : il est à l'être ce que le trou est au tissu — terriblement réel, mais rien par lui-même ; il n'existe qu'aux dépens de ce qu'il troue.</p>
+<p>L'apport propre du christianisme est triple. <strong>Compassion</strong> : Dieu a pris la souffrance de l'intérieur — agonie, trahison, torture, sentiment d'abandon : « Mon Dieu, pourquoi m'as-tu abandonné ? », cri de Jésus reprenant le psaume 22. <strong>Rédemption</strong> : unie au Christ, la souffrance peut devenir féconde, offerte, participante du salut<sup class="r">6</sup>. <strong>Promesse</strong> : le mal est vaincu à Pâques et sera aboli : « il essuiera toute larme de leurs yeux »<sup class="r">7</sup>. En attendant, la réponse chrétienne au mal est d'abord pratique : le combattre — soigner, consoler, réparer — à la suite du Christ qui guérissait.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 311.</li>
+<li>CEC 310.</li>
+<li>Rm 8, 22.</li>
+<li>Jn 9, 3 ; Lc 13, 1-5.</li>
+<li>S. Augustin, <em>Confessions</em>, VII ; <em>Enchiridion</em>, 11.</li>
+<li>S. Jean-Paul II, <em>Salvifici doloris</em> (1984) ; Col 1, 24.</li>
+<li>Ap 21, 4.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 309-314", note:"La Providence et le scandale du mal : le traitement le plus condensé et le plus honnête du Catéchisme."},
+{ref:"S. Jean-Paul II, Salvifici doloris (1984)", note:"Lettre apostolique sur le sens chrétien de la souffrance humaine : le texte magistériel majeur sur le sujet."},
+{ref:"Livre de Job", note:"La Bible elle-même refuse les explications faciles : Job récuse ses « consolateurs » théologiens, et Dieu lui donne raison."},
+{ref:"Jn 9, 1-3 ; Lc 13, 1-5", note:"Jésus refuse explicitement l'équation souffrance = punition personnelle."},
+{ref:"CEC 385-421", note:"Le péché originel : l'explication chrétienne de la blessure du monde, « revers de la Bonne Nouvelle »."}
+],
+regards:{
+curieux:`Notez un fait logique souvent oublié : l'argument du mal contre Dieu suppose que le mal est objectivement mal — pas seulement déplaisant pour nous. Or si rien ne transcende la matière, d'où vient ce standard absolu du bien que le mal viole ? L'indignation devant le mal, la plus respectable des objections à Dieu, présuppose peut-être ce qu'elle attaque. C. S. Lewis, athée devenu croyant précisément sur ce chemin, l'a raconté dans « Mere Christianity ».`,
+questionnement:`Si vous traversez l'épreuve, sachez que la révolte adressée à Dieu est une prière biblique : un tiers des psaumes sont des plaintes, Job crie, Jésus lui-même reprend le psaume 22 sur la croix. Dieu préfère votre colère à votre distance. Rien ne vous oblige à « trouver un sens » tout de suite : le CEC parle d'un mystère que seul l'ensemble de la foi chrétienne éclaire — et parfois seulement de biais.`,
+croissance:`Deux pistes. Contemplative : méditer Salvifici doloris §§ 25-27 sur la souffrance unie au Christ. Active : le mal se combat plus qu'il ne s'explique — choisir une œuvre concrète (visite des malades, soutien d'une association caritative) comme réponse en actes. La doctrine et la charité sont les deux mains de la même réponse chrétienne au mal.`
+},
+quiz:[
+{q:"Selon le CEC (311-312), Dieu…", opts:["Cause le mal pour éprouver les hommes","Permet le mal sans le causer, et sait en tirer un bien","Ignore le mal, qui échappe à sa providence"], a:1, ex:"Distinction capitale : permettre n'est pas vouloir. Et la permission n'est jamais le dernier mot."},
+{q:"Que répond Jésus à l'idée que la souffrance est une punition personnelle ?", opts:["Il la confirme prudemment","Il la récuse explicitement (Jn 9, 3 ; Lc 13, 1-5)","Il refuse d'en parler"], a:1, ex:"« Ni lui ni ses parents n'ont péché » : Jésus ferme la porte à la théologie comptable du malheur."},
+{q:"La réponse chrétienne la plus profonde au mal est…", opts:["Une démonstration philosophique complète","La croix : Dieu prend la souffrance de l'intérieur, et Pâques la vainc","La résignation au destin"], a:1, ex:"Le christianisme ne dissout pas le scandale par un raisonnement : il y répond par un acte de Dieu — et appelle à combattre le mal."}
+]
+},
+{
+id:"science", titre:"Science et foi : anatomie d'un faux duel", pilier:"Dogme",
+essentiel:`
+<p>Le récit du « conflit éternel entre science et religion » est une construction tardive (fin XIXᵉ siècle) que les historiens des sciences ont largement démontée. Quelques faits têtus :</p>
+<p>La théorie du <strong>Big Bang</strong> a été formulée en 1927 par <strong>Georges Lemaître</strong> — physicien belge et prêtre catholique<sup class="r">1</sup>. La <strong>génétique</strong> naît avec <strong>Gregor Mendel</strong>, moine augustin comptant ses petits pois dans le jardin de son monastère. L'université elle-même, la théorie de l'impetus (Buridan, Oresme), la stratigraphie (Sténon, béatifié), le calendrier grégorien : l'Église a été l'une des principales matrices institutionnelles de la science occidentale — ce qui n'efface pas les vraies crises (Galilée), mais interdit la caricature.</p>
+<p>Sur le fond, la position catholique est simple<sup class="r">2</sup> : la science répond au <em>comment</em>, la foi au <em>pourquoi</em> ultime. L'exemple de la bouilloire, cher au physicien John Polkinghorne : « l'eau bout parce que la flamme agite les molécules » et « l'eau bout parce que je veux du thé » sont deux réponses vraies — à deux questions différentes. Dire que l'univers a 13,8 milliards d'années et dire qu'il est créé par amour, de même.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>G. Lemaître, « Un univers homogène de masse constante… » (1927).</li>
+<li>CEC 159.</li>
+</ol></div>`,
+approfondir:`
+<p><strong>Création et Big Bang</strong> : la doctrine de la création<sup class="r">1</sup> ne décrit pas un mécanisme mais une relation — tout ce qui existe reçoit continuellement l'être de Dieu, <em>creatio ex nihilo et continua</em>. Elle serait vraie que l'univers ait un commencement temporel ou non — Thomas d'Aquin l'admettait déjà au XIIIᵉ siècle. Lemaître lui-même refusait qu'on fasse du Big Bang une preuve de Dieu : bonne épistémologie des deux côtés.</p>
+<p><strong>Évolution</strong> : dès 1950, Pie XII autorise la recherche sur l'origine évolutive du corps humain<sup class="r">2</sup> ; en 1996, Jean-Paul II constate que l'évolution est « plus qu'une hypothèse », étayée par des convergences indépendantes<sup class="r">3</sup>. Ce que la foi maintient : l'âme spirituelle de chaque homme est créée immédiatement par Dieu (elle ne peut « émerger » de la matière), et le processus entier est porté par la providence — l'évolution décrit le pinceau, non l'absence de peintre.</p>
+<p><strong>Galilée</strong> : erreur réelle de l'Église, reconnue solennellement par Jean-Paul II en 1992 après le travail d'une commission<sup class="r">4</sup> — les théologiens du temps avaient indûment mêlé exégèse littéraliste et science. La leçon avait été donnée d'avance… par Galilée citant le cardinal Baronius : l'Écriture enseigne « comment on va au ciel, non comment va le ciel ». <strong>Les miracles</strong> enfin ne violent pas la science : les lois décrivent le comportement de la nature laissée à elle-même ; elles ne peuvent légiférer sur ce que la Cause de la nature peut faire. Lourdes maintient d'ailleurs un bureau médical où siègent des médecins de toutes convictions : 70 guérisons reconnues après des décennies d'examen contradictoire<sup class="r">5</sup> — méthode plus scientifique que le refus d'examiner.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 279-324.</li>
+<li>Pie XII, <em>Humani generis</em> (1950).</li>
+<li>S. Jean-Paul II, discours à l'Académie pontificale des sciences, 22 octobre 1996.</li>
+<li>S. Jean-Paul II, discours du 31 octobre 1992.</li>
+<li>Bureau des constatations médicales de Lourdes (fondé en 1883).</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 159 et 279-324", note:"« La foi et la science » ; la doctrine de la création — distincte de toute cosmologie physique."},
+{ref:"S. Jean-Paul II, discours à l'Académie pontificale des sciences (1996)", note:"L'évolution, « plus qu'une hypothèse » ; distinction corps/âme spirituelle."},
+{ref:"Pie XII, Humani generis (1950)", note:"Première ouverture magistérielle explicite à la recherche sur l'évolution du corps humain."},
+{ref:"S. Jean-Paul II, discours du 31 octobre 1992", note:"Conclusion de la commission Galilée : reconnaissance des erreurs des juges de 1633."},
+{ref:"S. Jean-Paul II, Fides et ratio (1998)", note:"Le cadre général : autonomie légitime des sciences, unité de la vérité."}
+],
+regards:{
+curieux:`Testez le récit du conflit sur les faits : qui a financé et abrité l'astronomie pendant des siècles (l'observatoire du Vatican fonctionne toujours) ? Pourquoi tant de fondateurs de disciplines étaient-ils croyants, voire clercs ? Les historiens des sciences (même non croyants, comme la synthèse dirigée par Ronald Numbers, « Galileo goes to jail ») classent la « guerre science-religion » parmi les mythes historiographiques. Cela ne prouve pas Dieu — cela dégage le terrain.`,
+questionnement:`Si Genèse 1 vous embarrasse : l'Église ne l'a jamais dogmatisé comme un reportage. Dès le IVᵉ siècle, saint Augustin (De Genesi ad litteram) avertit que le « comment » des origines n'est pas l'objet du texte, et met en garde les chrétiens qui affirment des absurdités scientifiques au nom de la Bible. Le CEC (337) parle d'un enseignement sur la création exprimé « selon le langage » de son temps. Le fondamentalisme littéraliste est une position récente et non catholique.`,
+croissance:`Pour nourrir l'émerveillement croyant : l'intelligibilité mathématique de l'univers — le fait stupéfiant que le réel se laisse penser — est pour beaucoup de scientifiques croyants le signe discret du Logos (Jn 1). Piste : lire le discours de 1996 de Jean-Paul II (deux pages), puis Ps 8 et Ps 19 (« Les cieux racontent la gloire de Dieu ») comme prière du soir après une lecture scientifique.`
+},
+quiz:[
+{q:"Qui a formulé la théorie du Big Bang en 1927 ?", opts:["Edwin Hubble, astronome athée","Georges Lemaître, physicien et prêtre catholique","Albert Einstein"], a:1, ex:"Lemaître, prêtre belge, propose « l'atome primitif » ; Hubble confirme l'expansion en 1929."},
+{q:"Position catholique sur l'évolution :", opts:["Condamnée comme contraire à la Genèse","Compatible avec la foi ; l'âme spirituelle est créée immédiatement par Dieu","Obligatoire de la rejeter pour le corps humain"], a:1, ex:"Humani generis (1950) puis Jean-Paul II (1996) : la science décrit le processus, la foi affirme le Créateur et l'âme."},
+{q:"Concernant Galilée, l'Église a…", opts:["Toujours nié toute erreur","Reconnu solennellement l'erreur de ses juges (Jean-Paul II, 1992)","Réhabilité l'astronomie géocentrique"], a:1, ex:"L'erreur — mêler exégèse littéraliste et science — a été nommée et reconnue au terme d'une commission de dix ans."}
+]
+}
+];
+</script>
+<script>
+/* ---------- LIEU 3 : COMMENT LE VIVRE ---------- */
+LIEUX[2].modules = [
+{
+id:"grace", titre:"La grâce : Dieu agit dans le monde à travers l'homme", pilier:"Grâce",
+essentiel:`
+<p>Voici peut-être le mot le plus mal compris — et le plus libérateur — du vocabulaire chrétien. La <strong>grâce</strong> n'est pas une récompense pour les bons élèves : c'est un <em>don gratuit</em> (c'est le sens même du mot), la vie de Dieu communiquée à l'homme, une aide intérieure que Dieu offre en premier, avant tout mérite<sup class="r">1</sup>.</p>
+<p>Cela renverse la logique religieuse ordinaire — et la logique scolaire : partout ailleurs, la note récompense le travail. Ici, l'amour est donné d'abord, et c'est lui qui rend le travail possible. Le christianisme ne dit pas : « comporte-toi bien, et Dieu t'aimera », mais : « Dieu t'aime le premier<sup class="r">2</sup> ; laisse cet amour agir en toi, et tu deviendras capable du bien » — comme un enfant n'apprend pas à marcher pour mériter l'amour de ses parents, mais parce qu'il l'a déjà. La sainteté n'est pas une performance : c'est une coopération. « Sans moi, vous ne pouvez rien faire »<sup class="r">3</sup>.</p>
+<p>Et c'est <em>ainsi</em> que Dieu agit d'ordinaire dans le monde : non par-dessus les hommes, mais à travers eux — des mains qui soignent, une parole qui relève, un pardon impossible devenu possible. Chaque sainteté concrète est une intervention de Dieu dans l'histoire.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 1996-1998.</li>
+<li>1 Jn 4, 19.</li>
+<li>Jn 15, 5.</li>
+</ol></div>`,
+approfondir:`
+<p>Le vocabulaire précis aide à y voir clair<sup class="r">1</sup>. La <strong>grâce sanctifiante</strong> est un état stable : la vie divine habitant l'âme, reçue au baptême, restaurée par la confession — ce que la tradition appelle être « en état de grâce ». Les <strong>grâces actuelles</strong> sont des impulsions ponctuelles : lumière pour comprendre, force pour agir, au moment voulu. S'y ajoutent les <strong>grâces sacramentelles</strong> (propres à chaque sacrement) et les <strong>charismes</strong>, dons donnés pour le service des autres<sup class="r">2</sup>.</p>
+<p>Le point théologiquement décisif : <strong>grâce et liberté ne sont pas concurrentes</strong><sup class="r">3</sup>. Dieu n'agit pas <em>à la place</em> de l'homme, comme un marionnettiste, mais <em>en lui et avec lui</em>, à la manière dont la sève agit dans le sarment. Saint Augustin : « Celui qui t'a créé sans toi ne te sauvera pas sans toi. » Plus la grâce agit, plus l'homme devient libre — les saints sont les personnes les plus libres qui soient.</p>
+<p>Cette doctrine porte un nom de bataille : contre le <strong>pélagianisme</strong> (l'homme se sauve par ses efforts — tentation permanente, jusque dans nos vies suractives où l'on traite la vie spirituelle comme un objectif de plus à atteindre ; le pape François la dénonce encore aujourd'hui<sup class="r">4</sup>), l'Église maintient le primat absolu de l'initiative divine ; contre le désespoir, elle maintient que nul n'est trop loin. Le mérite lui-même est une grâce : « Nos mérites sont des dons de Dieu »<sup class="r">5</sup>. D'où la définition de la prière par sainte Thérèse de l'Enfant-Jésus, docteur de l'Église : non une technique, mais « un élan du cœur » vers Celui qui a commencé le premier<sup class="r">6</sup>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 1999-2005.</li>
+<li>1 Co 12.</li>
+<li>CEC 1993 et 2001-2002.</li>
+<li>Pape François, <em>Gaudete et exsultate</em> (2018), §§ 47-62.</li>
+<li>S. Augustin, cité en CEC 2009.</li>
+<li>S. Thérèse de Lisieux, citée en CEC 2558.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 1996-2029", note:"La grâce et le mérite : justification, sortes de grâces, coopération, sainteté — le dossier complet."},
+{ref:"Jn 15, 1-17", note:"La vigne et les sarments : l'image johannique de la vie de grâce — demeurer pour porter du fruit."},
+{ref:"Concile de Trente, décret sur la justification (1547)", note:"Le texte de référence : ni salut par les seules œuvres, ni foi sans transformation réelle de l'homme."},
+{ref:"Ep 2, 8-10", note:"« C'est par grâce que vous êtes sauvés » — et créés pour les œuvres bonnes : les deux versants tenus ensemble."},
+{ref:"Pape François, Gaudete et exsultate (2018), ch. 2", note:"Diagnostic des deux ennemis actuels de la grâce : gnosticisme et néo-pélagianisme."}
+],
+regards:{
+curieux:`Même vu de l'extérieur, le concept de grâce a une portée anthropologique remarquable : il fonde une dignité qui ne dépend d'aucune performance. Là où nos sociétés mesurent la valeur à la productivité, le christianisme affirme que l'essentiel est reçu, non gagné. Observez ses effets empiriques : que devient une personne — ou une civilisation — qui se croit aimée inconditionnellement ?`,
+questionnement:`Si vous êtes épuisé de « ne pas être à la hauteur » religieusement, vous souffrez peut-être de pélagianisme non diagnostiqué. La foi catholique dit exactement l'inverse de « mérite ton salut » : Dieu commence, accompagne et achève ; votre part est le consentement, réel mais second. La confession n'est pas le tribunal des performances manquées : c'est le lieu où la grâce répare ce que vous ne pouvez pas réparer.`,
+croissance:`Vivre en état de grâce et le savoir : confession régulière (l'Église demande au minimum une fois l'an, CEC 2042, mais un rythme mensuel change une vie), communion fréquente, et le réflexe de l'invocation avant d'agir — une seconde pour demander la grâce actuelle avant l'entretien difficile, la décision, la rencontre. Dieu aime être pris au mot.`
+},
+quiz:[
+{q:"La grâce est d'abord…", opts:["Une récompense pour les mérites acquis","Un don gratuit et premier de Dieu, avant tout mérite","Un sentiment religieux intense"], a:1, ex:"Gratuité et initiative divine : c'est la définition même (CEC 1996-1998). Le mérite vient après, et il est lui-même porté par la grâce."},
+{q:"Grâce et liberté humaine sont…", opts:["Concurrentes : plus Dieu agit, moins je suis libre","Coopérantes : la grâce libère et fait grandir la liberté","Identiques"], a:1, ex:"Dieu agit en l'homme et avec lui, non à sa place : les saints sont les plus libres (CEC 2001-2002)."},
+{q:"Le pélagianisme, erreur toujours actuelle, consiste à…", opts:["Compter d'abord sur ses propres forces pour se sauver","Nier l'existence du péché","Refuser toute pratique religieuse"], a:0, ex:"Tentation du volontarisme spirituel, dénoncée d'Augustin à Gaudete et exsultate : l'initiative appartient à Dieu."}
+]
+},
+{
+id:"priere", titre:"La prière : la respiration de l'âme", pilier:"Pratique religieuse",
+essentiel:`
+<p>La prière n'est pas d'abord une technique ni un devoir : c'est une <strong>relation vivante</strong> avec Dieu<sup class="r">1</sup> — et, surprise du Catéchisme, c'est <em>Dieu qui commence</em> : « c'est lui qui, toujours, prend l'initiative ; la démarche de l'homme est toujours une réponse »<sup class="r">2</sup>. La scène de la Samaritaine au puits le montre : c'est Jésus qui demande « donne-moi à boire »<sup class="r">3</sup> — c'est Dieu qui a soif de nous.</p>
+<p>La tradition distingue cinq formes, toutes présentes dans les psaumes<sup class="r">4</sup> : la <strong>bénédiction-adoration</strong> (reconnaître Dieu pour Dieu), la <strong>demande</strong> (à commencer par le pardon), l'<strong>intercession</strong> (prier pour les autres, jusque pour ses ennemis), l'<strong>action de grâce</strong> (le réflexe eucharistique), la <strong>louange</strong> (la plus gratuite : chanter Dieu pour lui-même). Une relation humaine complète connaît d'ailleurs les mêmes registres : admirer, demander, plaider pour un tiers, remercier, célébrer.</p>
+<p>Et pour ceux qui « ne savent pas prier », Jésus a laissé un texte : le <strong>Notre Père</strong>, « résumé de tout l'Évangile » selon Tertullien<sup class="r">5</sup>. Sept demandes, quelques secondes — l'école de prière la plus fréquentée de l'histoire.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 2558.</li>
+<li>CEC 2567.</li>
+<li>Jn 4, 7.</li>
+<li>CEC 2626-2643.</li>
+<li>Tertullien, cité en CEC 2761.</li>
+</ol></div>`,
+approfondir:`
+<p>Les <strong>trois expressions</strong> de la prière forment une progression naturelle<sup class="r">1</sup>. La <strong>prière vocale</strong> (formules dites : Notre Père, chapelet, psaumes) — indispensable, car nous sommes corps, et jamais « inférieure » : Jésus a prié vocalement. La <strong>méditation</strong> : faire travailler intelligence, imagination et cœur sur un texte, d'abord l'Évangile — c'est la <em>lectio divina</em> (lire, méditer, prier, contempler) que Benoît XVI recommandait à toute l'Église<sup class="r">2</sup>. L'<strong>oraison</strong> enfin, ou prière contemplative : se tenir en silence sous le regard de Dieu — « je l'avise et il m'avise », disait le paysan d'Ars à son curé ; sainte Thérèse d'Avila la définit comme « un commerce intime d'amitié où l'on s'entretient souvent, seul à seul, avec ce Dieu dont on se sait aimé »<sup class="r">3</sup>.</p>
+<p>Le Catéchisme consacre des pages étonnamment concrètes au <strong>combat de la prière</strong><sup class="r">4</sup> : la distraction (ne pas la chasser frontalement — revenir doucement au cœur, comme on ramène sans drame un regard qui s'égare), la sécheresse (prier sans rien ressentir a plus de valeur, non moins : c'est la foi nue), l'acédie (le dégoût spirituel né du relâchement), et l'objection des « prières non exaucées » — Dieu exauce toujours, mais il répond à nos besoins réels plus qu'à nos scénarios, et son premier don est l'Esprit Saint lui-même<sup class="r">5</sup>.</p>
+<p>Règle d'or unanime chez les maîtres spirituels : la <strong>fidélité prime l'intensité</strong>. Dix minutes chaque jour valent mieux qu'une heure fervente par mois — comme pour un instrument de musique ou une langue étrangère : la régularité obtient ce que les à-coups n'obtiennent jamais. « On prie comme on vit, parce qu'on vit comme on prie »<sup class="r">6</sup>.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 2700-2724.</li>
+<li>Benoît XVI, <em>Verbum Domini</em> (2010), §§ 86-87.</li>
+<li>S. Thérèse d'Avila, citée en CEC 2709.</li>
+<li>CEC 2725-2745.</li>
+<li>Lc 11, 13.</li>
+<li>CEC 2725.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 2558-2758", note:"Toute la quatrième partie du Catéchisme : la plus belle et la plus accessible — commencer par là."},
+{ref:"CEC 2759-2865", note:"Commentaire du Notre Père, demande par demande : le sommet du Catéchisme."},
+{ref:"Les Psaumes", note:"L'école de prière d'Israël, de Jésus et de l'Église : toutes les situations humaines y ont leur cri."},
+{ref:"Lc 11, 1-13", note:"« Seigneur, apprends-nous à prier » : le Notre Père et l'enseignement de Jésus sur la persévérance."},
+{ref:"S. Thérèse d'Avila, Le Château intérieur ; S. Ignace, Exercices spirituels", note:"Deux itinéraires classiques et complémentaires, toujours enseignés dans l'Église."}
+],
+regards:{
+curieux:`Vous pouvez faire une expérience honnête sans croire : la prière du sceptique — « Dieu, si tu existes, fais-toi connaître » — a une longue histoire de résultats (elle fut celle d'André Frossard, d'Alexis Carrel et de bien d'autres). Aucun risque : si personne n'écoute, vous aurez perdu trente secondes. Le philosophe dirait que c'est l'asymétrie de Pascal appliquée à l'expérimentation.`,
+questionnement:`« Je prie et il ne se passe rien » : le CEC consacre une section entière à cette plainte (2734-2741) et refuse de la balayer. Vérifiez d'abord ce que vous attendez : la prière n'est pas un distributeur, c'est une relation — et dans une relation, la présence silencieuse est déjà une réponse. Les plus grands saints (Thérèse de Lisieux, mère Teresa) ont traversé des années de nuit : la sécheresse n'est pas l'échec de la prière, elle en est parfois le sommet.`,
+croissance:`Structurer un règlement de vie réaliste : un rendez-vous quotidien fixe (le matin gagne toujours), un contenu simple (Évangile du jour + oraison silencieuse), un rythme sacramentel (messe dominicale + un jour de semaine si possible), une prière liturgique (laudes ou complies). Écrivez-le, confiez-le à un accompagnateur spirituel, et tenez-le humblement — en recommençant sans drame à chaque chute.`
+},
+quiz:[
+{q:"Selon le CEC (2567), dans la prière, qui prend l'initiative ?", opts:["L'homme, qui cherche Dieu","Dieu, toujours ; l'homme répond","Cela dépend des jours"], a:1, ex:"C'est Dieu qui a soif de l'homme : la prière est réponse avant d'être démarche."},
+{q:"La « sécheresse » dans la prière (ne rien ressentir) signifie…", opts:["Que Dieu s'est retiré","Que la prière faite dans la foi nue a une grande valeur","Qu'il faut arrêter de prier"], a:1, ex:"Le combat spirituel est normal ; prier sans consolation est un acte de foi pure (CEC 2731)."},
+{q:"Le Notre Père est appelé par la tradition…", opts:["Le résumé de tout l'Évangile","La prière des moines","Un texte parmi d'autres"], a:0, ex:"Tertullien, repris par le CEC 2761 : les sept demandes contiennent tout l'Évangile en forme de prière."}
+]
+},
+{
+id:"sacrements", titre:"La messe et les sacrements : la grâce a un corps", pilier:"Pratique religieuse",
+essentiel:`
+<p>Puisque Dieu s'est fait chair, la grâce passe par des choses qu'on peut toucher : de l'eau, du pain, du vin, de l'huile, des mains imposées, des paroles données. C'est la logique des <strong>sept sacrements</strong> — non des rituels symboliques, mais des <em>signes efficaces</em> : ils réalisent ce qu'ils signifient<sup class="r">1</sup>, parce que c'est le Christ lui-même qui agit en eux<sup class="r">2</sup>. Nous connaissons déjà des signes de ce type : la poignée de main entre deux adversaires ne représente pas seulement la réconciliation, elle la <em>fait</em> ; la signature ne décrit pas l'engagement, elle l'accomplit. Les sacrements sont de cet ordre — avec la puissance de Dieu en plus.</p>
+<p>Ils accompagnent toute l'existence : naissance de la vie divine (<strong>baptême</strong>), croissance (<strong>confirmation</strong>), nourriture (<strong>eucharistie</strong>), guérison du péché (<strong>pénitence-réconciliation</strong>) et de la maladie (<strong>onction des malades</strong>), mission au service des autres (<strong>ordre</strong> et <strong>mariage</strong>)<sup class="r">3</sup>.</p>
+<p>Au sommet, l'<strong>Eucharistie</strong>, « source et sommet de toute la vie chrétienne »<sup class="r">4</sup> : sous les apparences du pain et du vin, le Christ réellement présent — corps, sang, âme et divinité — et son unique sacrifice de la croix rendu présent, non répété<sup class="r">5</sup>. La messe n'est pas un souvenir pieux : c'est Pâques qui nous rejoint.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 1131.</li>
+<li>CEC 1088.</li>
+<li>CEC 1210-1211.</li>
+<li>Lumen gentium 11 (Vatican II, 1964).</li>
+<li>CEC 1364-1367.</li>
+</ol></div>`,
+approfondir:`
+<p>Pourquoi croire à la <strong>présence réelle</strong> ? Parce que Jésus a employé les mots les plus réalistes possibles — « ceci <em>est</em> mon corps »<sup class="r">1</sup> — et que, dans le discours du pain de vie, devant l'incompréhension scandalisée, il durcit son propos au lieu de l'adoucir, laissant partir des disciples plutôt que de dire « c'était une image »<sup class="r">2</sup>. L'Église a nommé <em>transsubstantiation</em> ce changement : les apparences (goût, aspect) demeurent, la réalité profonde devient le Christ<sup class="r">3</sup>. Les premiers chrétiens en témoignent sans ambiguïté : « l'Eucharistie est la chair de notre Sauveur », écrit Ignace d'Antioche vers 110<sup class="r">4</sup>.</p>
+<p>La <strong>structure de la messe</strong> est un double repas, stable depuis le IIᵉ siècle — saint Justin la décrit vers 155 presque exactement comme aujourd'hui<sup class="r">5</sup> : table de la Parole (lectures, homélie, credo) et table de l'Eucharistie (offertoire, prière eucharistique avec la consécration, communion). C'est la trame d'Emmaüs<sup class="r">6</sup> : les Écritures expliquées, puis le pain rompu, puis les yeux qui s'ouvrent.</p>
+<p>La <strong>confession</strong> mérite d'être redécouverte : non une humiliation, mais le sacrement où le Christ, par le ministère du prêtre tenu au secret absolu, pardonne réellement — « ceux à qui vous remettrez les péchés… »<sup class="r">7</sup>. Ses trois actes — contrition, aveu, satisfaction — et l'absolution restaurent la grâce baptismale<sup class="r">8</sup>. Quant au <strong>dimanche</strong>, l'obligation dominicale<sup class="r">9</sup> n'est pas une taxe : c'est le rythme vital du chrétien — on ne demande pas au sarment pourquoi il doit rester sur la vigne.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Mt 26, 26.</li>
+<li>Jn 6, 22-71.</li>
+<li>CEC 1376 ; concile de Trente (1551).</li>
+<li>S. Ignace d'Antioche, <em>Lettre aux Smyrniotes</em>, 7.</li>
+<li>S. Justin, <em>Première Apologie</em>, 65-67 ; cité en CEC 1345.</li>
+<li>Lc 24, 13-35.</li>
+<li>Jn 20, 22-23.</li>
+<li>CEC 1422-1470.</li>
+<li>CEC 2180-2183.</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 1066-1209", note:"La liturgie : qui célèbre, comment, pourquoi — l'économie sacramentelle dans son ensemble."},
+{ref:"CEC 1322-1419", note:"L'Eucharistie : institution, présence réelle, sacrifice, communion, adoration."},
+{ref:"Sacrosanctum Concilium (Vatican II, 1963)", note:"La constitution sur la liturgie : participation « pleine, consciente et active » des fidèles."},
+{ref:"Jn 6, 22-71", note:"Le discours du pain de vie : le texte fondateur du réalisme eucharistique."},
+{ref:"S. Jean-Paul II, Ecclesia de Eucharistia (2003)", note:"Dernière encyclique de Jean-Paul II : « l'Église vit de l'Eucharistie »."}
+],
+regards:{
+curieux:`Fait historique remarquable : le rite décrit par Justin en 155 est celui que vous verriez dimanche prochain dans n'importe quelle église. Une pratique hebdomadaire ininterrompue depuis dix-neuf siècles, célébrée aujourd'hui dans toutes les langues — pour laquelle les premiers chrétiens acceptaient de mourir (les martyrs d'Abitène, en 304 : « sans le dimanche, nous ne pouvons pas vivre »). Un phénomène de cette ampleur mérite d'être vu de l'intérieur, au moins une fois, en observateur.`,
+questionnement:`« La messe m'ennuie » : objection recevable, mais qui appelle une distinction. La messe n'est pas un spectacle à évaluer, c'est un acte auquel participer — comme un repas de famille ne se juge pas aux critères d'un restaurant. L'ennui diminue à proportion de ce qu'on comprend : suivre les lectures à l'avance, saisir que la prière eucharistique rend présente la croix, communier en conscience. Et si votre paroisse célèbre pauvrement, dites-vous que le Christ, lui, y est aussi réellement qu'à Notre-Dame.`,
+croissance:`Trois leviers de croissance eucharistique : préparer la messe (lire les textes du dimanche la veille), prolonger la messe (une visite au Saint-Sacrement ou un temps d'adoration hebdomadaire — la pratique qui a le plus transformé de vies au XXᵉ siècle), et confesser régulièrement pour communier en pleine lumière. But : que la communion du dimanche devienne la source réelle de la semaine, non une parenthèse.`
+},
+quiz:[
+{q:"Un sacrement est…", opts:["Un symbole pédagogique de la grâce","Un signe efficace : il réalise ce qu'il signifie","Une tradition culturelle"], a:1, ex:"CEC 1131 : le Christ agit lui-même dans les sacrements ; le signe porte réellement la grâce qu'il désigne."},
+{q:"« Source et sommet de toute la vie chrétienne » désigne…", opts:["La prière personnelle","L'Eucharistie","Le pèlerinage"], a:1, ex:"Formule de Vatican II (Lumen gentium 11) : tout part de l'Eucharistie et tout y conduit."},
+{q:"La messe, par rapport au sacrifice de la croix, est…", opts:["Une répétition du sacrifice","Un simple mémorial psychologique","La présence rendue actuelle de l'unique sacrifice"], a:2, ex:"Ni répétition ni souvenir : le même et unique sacrifice rendu présent sacramentellement (CEC 1364-1367)."}
+]
+},
+{
+id:"morale", titre:"Vivre en chrétien : béatitudes, commandements, vertus", pilier:"Vie quotidienne",
+essentiel:`
+<p>La morale chrétienne ne commence pas par des interdits : elle commence par un appel au <strong>bonheur</strong>. La partie morale du Catéchisme s'ouvre sur les Béatitudes et sur le désir de bonheur inscrit au cœur de l'homme, « que Dieu y a mis afin de l'attirer à Lui »<sup class="r">1</sup>. La question morale chrétienne n'est pas « qu'ai-je le droit de faire ? » mais « comment devenir pleinement ce que je suis appelé à être ? »</p>
+<p>Les moyens s'emboîtent. Les <strong>dix commandements</strong> : le socle, la grammaire minimale de l'amour de Dieu (trois premiers) et du prochain (sept suivants) — non abolis mais accomplis par le Christ<sup class="r">2</sup>. Les <strong>vertus</strong> : des dispositions stables qui rendent le bien facile et joyeux — prudence, justice, force, tempérance (cardinales), foi, espérance, charité (théologales, données par Dieu). Une vertu s'acquiert comme une aisance : le pianiste ne « lutte » pas contre les fausses notes, il joue juste naturellement. La <strong>conscience</strong> enfin : « le centre le plus secret de l'homme, le sanctuaire où il est seul avec Dieu »<sup class="r">3</sup>, qu'on doit suivre — et former<sup class="r">4</sup>.</p>
+<p>Et le tout tient en un mot : la <strong>charité</strong>, « lien de la perfection » — aimer Dieu, et le prochain comme le Christ nous a aimés.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Mt 5, 3-12 ; CEC 1718.</li>
+<li>Mt 5, 17.</li>
+<li>Gaudium et spes 16 (Vatican II, 1965).</li>
+<li>CEC 1776-1794.</li>
+</ol></div>`,
+approfondir:`
+<p>Précisons trois notions que la culture ambiante brouille. La <strong>liberté</strong> d'abord : elle n'est pas l'indifférence du choix (« faire ce que je veux ») mais la capacité de se porter vers le vrai bien ; « plus on fait le bien, plus on devient libre »<sup class="r">1</sup> — l'addiction illustre a contrario qu'un choix peut détruire la liberté qui l'a posé : la première cigarette est libre, la dix-millième beaucoup moins. Le <strong>péché</strong> ensuite : non la transgression d'un règlement arbitraire, mais « un amour de soi allant jusqu'au mépris de Dieu »<sup class="r">2</sup>, qui blesse d'abord le pécheur ; l'Église distingue péché mortel — matière grave, pleine conscience et plein consentement, les trois conditions <em>ensemble</em><sup class="r">3</sup> — et véniel. La <strong>conscience</strong> enfin : elle oblige toujours (agir contre elle est toujours mal), mais elle peut errer — d'où le devoir de la former par la Parole de Dieu, l'enseignement de l'Église et le conseil<sup class="r">4</sup>. Autonomie et docilité ne s'opposent pas : une boussole se règle.</p>
+<p>Sur les questions morales concrètes (bioéthique, sexualité, justice économique, mensonge, etc.), le réflexe rigoureux est toujours le même : lire ce que l'Église dit <em>réellement</em> — la troisième partie du Catéchisme, organisée selon les dix commandements<sup class="r">5</sup> — plutôt que ses résumés médiatiques. On y découvre une cohérence : chaque « non » de l'Église protège un « oui » plus grand à la dignité de la personne. L'encyclique <em>Veritatis splendor</em> maintient ainsi qu'il existe des actes intrinsèquement mauvais, qu'aucune intention ne peut justifier<sup class="r">6</sup> : torturer un innocent « pour la bonne cause » reste un mal, quelle que soit la cause — c'est le rempart absolu contre tous les « la fin justifie les moyens », c'est-à-dire la protection de chacun contre tous les calculs.</p>
+<p>Enfin l'horizon : la sainteté n'est pas une option pour spécialistes mais la <strong>vocation universelle</strong> de tous les baptisés<sup class="r">7</sup> — dans l'état de vie de chacun, mariage compris.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>CEC 1733.</li>
+<li>S. Augustin, <em>La Cité de Dieu</em>, XIV, 28.</li>
+<li>CEC 1857.</li>
+<li>CEC 1783-1785.</li>
+<li>CEC 1691-2557.</li>
+<li>S. Jean-Paul II, <em>Veritatis splendor</em> (1993).</li>
+<li>Lumen gentium, ch. 5 (Vatican II, 1964).</li>
+</ol></div>`,
+sources:[
+{ref:"CEC 1691-2557", note:"Toute la troisième partie : « La vie dans le Christ » — béatitudes, liberté, vertus, péché, commandements."},
+{ref:"Mt 5-7", note:"Le Sermon sur la montagne : la charte de la vie chrétienne selon Jésus lui-même."},
+{ref:"S. Jean-Paul II, Veritatis splendor (1993)", note:"L'encyclique majeure de morale fondamentale : conscience, loi naturelle, actes intrinsèquement mauvais."},
+{ref:"Gaudium et spes 16 (Vatican II)", note:"La définition conciliaire de la conscience, « sanctuaire » de l'homme."},
+{ref:"Pape François, Gaudete et exsultate (2018)", note:"La sainteté « de la porte d'à côté » : appel universel, concret, joyeux."}
+],
+regards:{
+curieux:`Jugez l'arbre à ses fruits, méthode proposée par Jésus lui-même (Mt 7, 16) : hôpitaux, orphelinats, universités, abolition progressive de l'infanticide et du combat de gladiateurs, invention de la personne comme catégorie juridique — l'historiographie récente (y compris non chrétienne, comme Tom Holland dans « Dominion ») documente à quel point nos évidences morales (dignité égale, souci du faible) sont des acquis chrétiens devenus anonymes. La morale que vous trouvez « évidente » a une généalogie.`,
+questionnement:`Si un point de morale catholique vous heurte, procédure honnête en trois temps : lire le texte source (le CEC, pas un titre de presse), chercher le bien que la norme protège (il y en a toujours un), et distinguer la norme objective du jugement des personnes — l'Église condamne des actes, jamais elle ne mesure la culpabilité des cœurs, qui dépend de la conscience et des circonstances (CEC 1735). On peut cheminer avec une difficulté sans la transformer en rupture.`,
+croissance:`Outil éprouvé : l'examen de conscience quotidien (cinq minutes le soir) — non une comptabilité morbide, mais une relecture aimante : où Dieu a-t-il agi aujourd'hui ? où ai-je répondu, où ai-je résisté ? C'est le cœur de la pédagogie ignatienne. Complément : travailler <em>une</em> vertu par période (la patience, ce mois-ci) plutôt que tout à la fois — les vertus sont des habitudes, elles se musclent.`
+},
+quiz:[
+{q:"La morale chrétienne commence par…", opts:["La liste des péchés","L'appel au bonheur : les Béatitudes","Le droit canonique"], a:1, ex:"Le CEC ouvre sa partie morale sur la vocation au bonheur (1716-1729) : la loi est au service de cette destination."},
+{q:"Un péché mortel requiert…", opts:["Une matière grave seulement","Matière grave, pleine conscience et plein consentement, ensemble","N'importe quelle faute répétée"], a:1, ex:"Les trois conditions sont cumulatives (CEC 1857) : l'Église est plus précise que sa réputation."},
+{q:"Selon Veritatis splendor, existe-t-il des actes qu'aucune intention ne peut justifier ?", opts:["Non, tout dépend du contexte","Oui : les actes intrinsèquement mauvais","La question reste ouverte"], a:1, ex:"C'est le rempart contre « la fin justifie les moyens » — protection absolue des personnes contre tous les calculs."}
+]
+},
+{
+id:"charite", titre:"Aimer et servir : le chrétien au milieu du monde", pilier:"Vie quotidienne · Grâce",
+essentiel:`
+<p>Au soir de la vie, dit saint Jean de la Croix, « nous serons jugés sur l'amour »<sup class="r">1</sup>. Jésus l'avait annoncé en clair : le jugement dernier ne porte ni sur les opinions ni sur les émotions religieuses, mais sur des actes — nourrir, vêtir, visiter, accueillir — avec cette pointe inouïe : « c'est à moi que vous l'avez fait »<sup class="r">2</sup>. <strong>Le pauvre est un sacrement de la présence du Christ.</strong></p>
+<p>La foi chrétienne est donc invérifiable sans la charité : « la foi sans les œuvres est morte »<sup class="r">3</sup>. Benoît XVI en a fait sa première encyclique<sup class="r">4</sup> : l'être chrétien naît de « la rencontre avec une Personne », et cette rencontre déborde nécessairement en amour du prochain — les deux commandements n'en font qu'un.</p>
+<p>Concrètement, la tradition a codifié quatorze réflexes : les <strong>œuvres de miséricorde</strong>, corporelles (nourrir, abreuver, vêtir, loger, visiter les malades et les prisonniers, ensevelir) et spirituelles (conseiller, enseigner, avertir, consoler, pardonner, supporter, prier)<sup class="r">5</sup>. Une check-list vieille de vingt siècles, toujours pas obsolète.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>S. Jean de la Croix, <em>Paroles de lumière et d'amour</em>, 64 ; cité en CEC 1022.</li>
+<li>Mt 25, 31-46.</li>
+<li>Jc 2, 26.</li>
+<li>Benoît XVI, <em>Deus caritas est</em> (2005).</li>
+<li>CEC 2447.</li>
+</ol></div>`,
+approfondir:`
+<p>L'amour chrétien du prochain a aussi une dimension structurelle : c'est la <strong>doctrine sociale de l'Église</strong>, corpus magistériel cohérent depuis <em>Rerum novarum</em> jusqu'à <em>Fratelli tutti</em><sup class="r">1</sup>. Quatre principes l'articulent : la <strong>dignité</strong> inviolable de toute personne (fondement de tout), le <strong>bien commun</strong> (l'ensemble des conditions permettant à tous de s'accomplir), la <strong>subsidiarité</strong> (ne pas confisquer d'en haut ce que les échelons proches peuvent faire — le principe qui fait qu'un conseil d'immeuble, une commune, une association ne doivent pas être dessaisis de ce qu'ils font mieux que le sommet), la <strong>solidarité</strong> (détermination ferme à se soucier du bien de tous). S'y ajoutent la destination universelle des biens, l'option préférentielle pour les pauvres, la sauvegarde de la création<sup class="r">2</sup>.</p>
+<p>Le lieu premier de la charité n'est pourtant pas lointain : c'est l'<strong>état de vie</strong> de chacun. Le mariage est un chemin de sainteté à part entière<sup class="r">3</sup> ; le <strong>travail</strong> est participation à l'œuvre créatrice et rédemptrice — le travail vaut par l'homme qui l'accomplit, non l'inverse<sup class="r">4</sup> ; la vie ordinaire, courses et réunions comprises, est la matière même de la sainteté laïque : les laïcs cherchent Dieu « en gérant les affaires temporelles »<sup class="r">5</sup>.</p>
+<p>Enfin, la charité suprême est de <strong>transmettre la foi</strong> elle-même : « il n'y a pas de plus grande charité que de donner Dieu », et l'Église « existe pour évangéliser »<sup class="r">6</sup> — non par prosélytisme conquérant, mais « par attraction » (Benoît XVI) : une vie rendue lumineuse rend Dieu crédible. C'est ainsi que les cœurs changent, et que le monde change : de proche en proche, par capillarité de la grâce.</p>
+<div class="refs"><h6>Références</h6><ol>
+<li>Léon XIII, <em>Rerum novarum</em> (1891) → Pape François, <em>Fratelli tutti</em> (2020).</li>
+<li>Pape François, <em>Laudato si'</em> (2015).</li>
+<li>Pape François, <em>Amoris laetitia</em> (2016).</li>
+<li>S. Jean-Paul II, <em>Laborem exercens</em> (1981).</li>
+<li>Lumen gentium 31 (Vatican II, 1964).</li>
+<li>Paul VI, <em>Evangelii nuntiandi</em> (1975), § 14.</li>
+</ol></div>`,
+sources:[
+{ref:"Mt 25, 31-46", note:"Le jugement dernier : le texte que tout chrétien devrait savoir par cœur — le Christ identifié aux plus petits."},
+{ref:"Benoît XVI, Deus caritas est (2005)", note:"Éros, agapè, et l'organisation de la charité : la première encyclique du pape théologien."},
+{ref:"CEC 2419-2463", note:"La doctrine sociale de l'Église en condensé : principes, économie, justice, amour des pauvres."},
+{ref:"Compendium de la doctrine sociale de l'Église (2004)", note:"La somme officielle en un volume : dignité, bien commun, subsidiarité, solidarité."},
+{ref:"Pape François, Laudato si' (2015) et Fratelli tutti (2020)", note:"Écologie intégrale et fraternité universelle : les deux derniers grands développements du corpus social."}
+],
+regards:{
+curieux:`Donnée empirique : une part considérable du tissu caritatif mondial (hôpitaux, dispensaires, écoles, réseaux d'aide alimentaire) est d'origine et souvent de gestion chrétienne — non par hasard, mais par logique interne : Mt 25 est un moteur. Vous pouvez tester la foi par son débouché : passez une journée avec une équipe de la Société de Saint-Vincent-de-Paul ou de l'Ordre de Malte. Les idées se jugent aussi à ce qu'elles font faire.`,
+questionnement:`« Des chrétiens qui n'aiment pas, j'en connais » — et c'est l'objection la plus juste de toutes : la contre-témoignage est le premier obstacle à la foi (Vatican II le reconnaît, Gaudium et spes 19 : les croyants qui vivent mal « voilent le visage de Dieu »). Mais notez la logique : on ne juge pas un remède aux malades qui ne le prennent pas. Jugez le christianisme à ceux qui le vivent — les saints — comme on juge la musique aux musiciens plutôt qu'aux fausses notes.`,
+croissance:`Passez du sentiment à la structure : choisissez UNE œuvre de miséricorde et donnez-lui un créneau fixe dans votre agenda (la charité sans rendez-vous reste une intention). Relisez Mt 25 chaque mois comme examen. Et n'oubliez pas la miséricorde spirituelle la plus coûteuse : pardonner effectivement — nommez la personne, priez pour elle, posez un acte. C'est là que la grâce se vérifie.`
+},
+quiz:[
+{q:"Sur quoi porte le jugement dernier selon Mt 25 ?", opts:["Sur l'orthodoxie des opinions","Sur les actes concrets de miséricorde envers les plus petits","Sur la fréquence de la pratique religieuse"], a:1, ex:"« C'est à moi que vous l'avez fait » : le Christ s'identifie aux affamés, malades, étrangers, prisonniers."},
+{q:"La subsidiarité, principe de la doctrine sociale, signifie…", opts:["L'État doit tout organiser","Ne pas confisquer d'en haut ce que les échelons proches peuvent accomplir","Chacun pour soi"], a:1, ex:"Protection des corps intermédiaires — famille, association, commune — contre les absorptions par le sommet."},
+{q:"Selon Paul VI (Evangelii nuntiandi), l'Église existe…", opts:["Pour se préserver du monde","Pour évangéliser","Pour organiser la charité uniquement"], a:1, ex:"Transmettre la foi est la charité suprême ; elle se propage « par attraction », par des vies rendues lumineuses."}
+]
+}
+];
+</script>
+<script>
+/* ============================================================
+   ÉTAT & PERSISTANCE (locale, avec repli mémoire)
+============================================================ */
+let ETAT = { chemin:null, faits:{}, quiz:{} };
+const CLE = "lumen-etat-v1";
+function charger(){
+  try{ const s = localStorage.getItem(CLE); if(s) ETAT = Object.assign(ETAT, JSON.parse(s)); }catch(e){ /* stockage indisponible : on reste en mémoire */ }
+}
+function sauver(){
+  try{ localStorage.setItem(CLE, JSON.stringify(ETAT)); }catch(e){ /* repli mémoire silencieux */ }
+}
+function totalModules(){ return LIEUX.reduce((n,l)=>n+l.modules.length,0); }
+function nbFaits(){ return Object.keys(ETAT.faits).filter(k=>ETAT.faits[k]).length; }
+function lieuFaits(li){ return LIEUX[li].modules.filter(m=>ETAT.faits[m.id]).length; }
+
+/* ============================================================
+   ROSACE DE PROGRESSION (signature)
+   15 pétales = 15 modules ; oculus central = achèvement
+============================================================ */
+function roseSVG(taille){
+  const N = totalModules(); // 15
+  const cx=110, cy=110, r1=42, r2=96;
+  let petals="";
+  let idx=0;
+  LIEUX.forEach((lieu,li)=>{
+    lieu.modules.forEach(m=>{
+      const a0 = (idx/N)*2*Math.PI - Math.PI/2 + 0.03;
+      const a1 = ((idx+1)/N)*2*Math.PI - Math.PI/2 - 0.03;
+      const x0=cx+r1*Math.cos(a0), y0=cy+r1*Math.sin(a0);
+      const x1=cx+r2*Math.cos(a0), y1=cy+r2*Math.sin(a0);
+      const x2=cx+r2*Math.cos(a1), y2=cy+r2*Math.sin(a1);
+      const x3=cx+r1*Math.cos(a1), y3=cy+r1*Math.sin(a1);
+      const lit = ETAT.faits[m.id] ? " lit lieu"+(li+1) : "";
+      petals += `<path class="petal${lit}" d="M${x0.toFixed(1)},${y0.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r2},${r2} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${r1},${r1} 0 0 0 ${x0.toFixed(1)},${y0.toFixed(1)} Z">
+        <title>${m.titre}</title></path>`;
+      idx++;
+    });
+  });
+  const tout = nbFaits()===N && N>0;
+  return `<svg width="${taille}" height="${taille}" viewBox="0 0 220 220" role="img" aria-label="Rosace de progression : ${nbFaits()} module(s) sur ${N} illuminés">
+    <circle class="rose-glow${tout?" on":""}" cx="110" cy="110" r="106" fill="none" stroke="#E3C25C" stroke-width="6"/>
+    <circle cx="110" cy="110" r="100" fill="#0C1430"/>
+    ${petals}
+    <circle class="oculus${tout?" lit":""}" cx="110" cy="110" r="30"/>
+    <g stroke="#0C1430" stroke-width="2" ${tout?'':'opacity="0.35"'}>
+      <path d="M110 88 V132 M96 110 H124" stroke="${tout?"#131C3B":"#3A4A85"}" stroke-width="5" fill="none"/>
+    </g>
+  </svg>`;
+}
+
+/* ============================================================
+   NAVIGATION & VUES
+============================================================ */
+const app = document.getElementById("app");
+let VUE = {nom:"accueil"};
+
+function go(nom, a, b){
+  VUE = {nom, a, b};
+  rendre();
+  window.scrollTo({top:0});
+}
+function majNav(){
+  document.querySelectorAll(".nav-btn").forEach(btn=>{
+    const k = btn.dataset.nav;
+    const on = (VUE.nom==="accueil"&&k==="accueil") || (VUE.nom==="sources"&&k==="sources") ||
+               ((VUE.nom==="lieu"||VUE.nom==="module")&&k==="lieu-"+VUE.a);
+    btn.classList.toggle("on", on);
+  });
+  const pill = document.getElementById("cheminPill");
+  pill.textContent = ETAT.chemin ? "Chemin : "+CHEMINS[ETAT.chemin].nom : "Choisir mon chemin";
+}
+
+function rendre(){
+  majNav();
+  if(VUE.nom==="accueil") return vueAccueil();
+  if(VUE.nom==="lieu") return vueLieu(VUE.a);
+  if(VUE.nom==="module") return vueModule(VUE.a, VUE.b);
+  if(VUE.nom==="sources") return vueSources();
+}
+
+/* ---------- accueil ---------- */
+function vueAccueil(){
+  const ch = ETAT.chemin ? CHEMINS[ETAT.chemin] : null;
+  const n = nbFaits(), N = totalModules();
+  app.innerHTML = `
+  <section class="narthex">
+    <div class="narthex-in">
+      <div>
+        <div class="eyebrow">Un itinéraire dans la foi catholique · sources officielles</div>
+        <h1>Entrer, regarder, <em>comprendre</em> — et peut-être croire.</h1>
+        <p class="lede">${ch ? ch.accueil : "Lumen vous propose de visiter la foi catholique comme une cathédrale : trois grands lieux, quinze étapes, trois niveaux de profondeur — de l'essentiel jusqu'aux sources (Catéchisme, conciles, encycliques). Choisissez d'abord votre chemin : l'itinéraire s'adapte à votre point de départ."}</p>
+        <p style="margin-top:22px">
+          ${ch ? `<button class="btn btn-or" onclick="reprendre()">${n===0?"Commencer la visite":(n===N?"Revisiter":"Reprendre la visite")}</button>
+                  <button class="btn btn-ghost" style="margin-left:10px" onclick="ouvrirPorte()">Changer de chemin</button>`
+               : `<button class="btn btn-or" onclick="ouvrirPorte()">Choisir mon chemin</button>`}
+        </p>
+      </div>
+      <div class="rose-wrap">
+        ${roseSVG(230)}
+        <p class="rose-legende"><strong>${n} / ${N}</strong> pétales illuminés — chaque module achevé fait entrer un peu plus de lumière dans la rosace.</p>
+      </div>
+    </div>
+  </section>
+  <main>
+    <p class="eyebrow" style="color:var(--pierre)">Les trois lieux de la foi</p>
+    <h2 class="section-title">Le plan de la visite</h2>
+    <p class="section-sub">Trois questions structurent tout l'itinéraire — le contenu de la foi, sa crédibilité, sa mise en pratique. Elles se visitent dans l'ordre que vous voulez.</p>
+    <div class="lieux-grid">
+      ${LIEUX.map((l,i)=>`
+      <button class="lieu-card ${l.cle==="l2"?"l2":l.cle==="l3"?"l3":""}" onclick="go('lieu',${i})">
+        <span class="eyebrow">Lieu ${["I","II","III"][i]}</span>
+        <h3>${l.titre}</h3>
+        <p>${l.sous}</p>
+        <span class="avancement">${lieuFaits(i)} / ${l.modules.length} modules · Entrer →</span>
+      </button>`).join("")}
+    </div>
+  </main>`;
+}
+function reprendre(){
+  for(let i=0;i<LIEUX.length;i++){
+    const m = LIEUX[i].modules.findIndex(mm=>!ETAT.faits[mm.id]);
+    if(m>=0) return go('module', i, m);
+  }
+  go('lieu',0);
+}
+
+/* ---------- lieu ---------- */
+function vueLieu(li){
+  const l = LIEUX[li];
+  app.innerHTML = `
+  <main>
+    <button class="retour" onclick="go('accueil')">← Retour au plan de la visite</button>
+    <p class="eyebrow" style="color:var(--pierre)">Lieu ${["I","II","III"][li]}</p>
+    <h2 class="section-title">${l.titre}</h2>
+    <p class="section-sub">${l.sous}</p>
+    <div class="mod-list">
+      ${l.modules.map((m,mi)=>`
+      <button class="mod-item" onclick="go('module',${li},${mi})">
+        <span class="mod-vitrail${ETAT.faits[m.id]?" fait":""}" aria-hidden="true"></span>
+        <span>
+          <h4>${m.titre}</h4>
+          <div class="pilier">${m.pilier}</div>
+        </span>
+      </button>`).join("")}
+    </div>
+  </main>`;
+}
+
+/* ---------- module ---------- */
+let PROF = 0; // 0 essentiel, 1 approfondir, 2 sources
+function vueModule(li, mi, prof){
+  PROF = prof ?? 0;
+  const m = LIEUX[li].modules[mi];
+  const ch = ETAT.chemin || "curieux";
+  const regard = m.regards[ch];
+  const corps = PROF===0 ? m.essentiel : PROF===1 ? m.approfondir :
+    `<p style="color:var(--pierre);font-size:15.5px;margin-bottom:18px">Les textes de référence, pour vérifier et creuser par vous-même. Tous sont librement consultables (vatican.va pour le CEC, les conciles et les encycliques).</p>` +
+    m.sources.map(s=>`<div class="src-item"><div class="src-ref">${s.ref}</div><div class="src-note">${s.note}</div></div>`).join("");
+  app.innerHTML = `
+  <main>
+    <button class="retour" onclick="go('lieu',${li})">← ${LIEUX[li].titre}</button>
+    <div class="mod-head">
+      <p class="eyebrow" style="color:var(--pierre)">Module ${mi+1} / ${LIEUX[li].modules.length}</p>
+      <h2>${m.titre}</h2>
+      <span class="pilier-tag">${m.pilier}</span>
+    </div>
+    <div class="profondeurs" role="tablist" aria-label="Niveaux de profondeur">
+      ${["L'essentiel|5 min","Approfondir|10 min","Aux sources|CEC · conciles · encycliques"].map((t,i)=>{
+        const [a,b]=t.split("|");
+        return `<button class="prof-tab${PROF===i?" on":""}" role="tab" aria-selected="${PROF===i}" onclick="vueModule(${li},${mi},${i})">${a}<small>${b}</small></button>`;
+      }).join("")}
+    </div>
+    <div class="contenu">${corps}</div>
+    <div class="regard">
+      <div class="eyebrow">Selon votre chemin — ${CHEMINS[ch].nom}</div>
+      <p>${regard}</p>
+    </div>
+    ${quizHTML(li,mi)}
+  </main>`;
+}
+
+/* ---------- quiz ---------- */
+function quizHTML(li,mi){
+  const m = LIEUX[li].modules[mi];
+  const fait = !!ETAT.faits[m.id];
+  return `
+  <div class="quiz" id="quiz">
+    <h3>Vérifier &amp; illuminer</h3>
+    <p class="qz-sub">${fait ? "Module déjà achevé — le pétale est illuminé. Vous pouvez refaire le quiz librement." : "Trois questions. Répondez juste aux trois pour illuminer le pétale de ce module dans la rosace."}</p>
+    ${m.quiz.map((q,qi)=>`
+    <div class="qz-q" data-q="${qi}">
+      <p class="q">${qi+1}. ${q.q}</p>
+      ${q.opts.map((o,oi)=>`<button class="qz-opt" onclick="repondre(${li},${mi},${qi},${oi},this)">${o}</button>`).join("")}
+      <div class="qz-expl hidden">${q.ex}</div>
+    </div>`).join("")}
+    <div id="qzFin"></div>
+  </div>`;
+}
+let REPONSES = {};
+function repondre(li,mi,qi,oi,btn){
+  const m = LIEUX[li].modules[mi];
+  const bloc = btn.closest(".qz-q");
+  if(bloc.dataset.done) return;
+  bloc.dataset.done = "1";
+  const bons = bloc.querySelectorAll(".qz-opt");
+  bons.forEach((b,idx)=>{
+    b.disabled = true;
+    if(idx===m.quiz[qi].a) b.classList.add("juste");
+    else if(idx===oi) b.classList.add("faux");
+  });
+  bloc.querySelector(".qz-expl").classList.remove("hidden");
+  const cle = m.id;
+  REPONSES[cle] = REPONSES[cle] || {};
+  REPONSES[cle][qi] = (oi===m.quiz[qi].a);
+  const total = Object.keys(REPONSES[cle]).length;
+  if(total===m.quiz.length){
+    const justes = Object.values(REPONSES[cle]).filter(v=>v).length;
+    const fin = document.getElementById("qzFin");
+    if(justes===m.quiz.length){
+      ETAT.faits[cle] = true; sauver();
+      fin.innerHTML = `<div class="qz-fin"><p><strong>${justes}/${m.quiz.length}.</strong> Le pétale s'illumine dans la rosace. ${suiteTexte(li,mi)}</p>${suiteBtn(li,mi)}</div>`;
+    }else{
+      fin.innerHTML = `<div class="qz-fin"><p><strong>${justes}/${m.quiz.length}.</strong> Relisez les explications ci-dessus — les bonnes réponses sont marquées — puis retentez pour illuminer le pétale.</p><button class="btn btn-nef" onclick="retenter(${li},${mi})">Retenter le quiz</button></div>`;
+    }
+    delete REPONSES[cle];
+  }
+}
+function retenter(li,mi){ vueModule(li,mi,PROF); document.getElementById("quiz").scrollIntoView({behavior:"smooth"}); }
+function suiteTexte(li,mi){
+  if(mi+1 < LIEUX[li].modules.length) return "";
+  if(li+1 < LIEUX.length) return "Vous avez achevé ce lieu.";
+  return nbFaits()===totalModules() ? "La rosace est entière : toute la lumière est passée. Elle est faite pour être partagée." : "";
+}
+function suiteBtn(li,mi){
+  if(mi+1 < LIEUX[li].modules.length) return `<button class="btn btn-or" onclick="go('module',${li},${mi+1})">Module suivant →</button>`;
+  if(li+1 < LIEUX.length) return `<button class="btn btn-or" onclick="go('lieu',${li+1})">Entrer dans le lieu suivant : ${LIEUX[li+1].titre} →</button>`;
+  return `<button class="btn btn-or" onclick="go('accueil')">Contempler la rosace →</button>`;
+}
+
+/* ---------- sources ---------- */
+function vueSources(){
+  app.innerHTML = `
+  <main>
+    <p class="eyebrow" style="color:var(--pierre)">Bibliothèque</p>
+    <h2 class="section-title">Les sources de Lumen</h2>
+    <p class="section-sub">Chaque module cite ses références précises au niveau « Aux sources ». Voici les grands corpus sur lesquels tout repose — par ordre d'autorité — et où les lire gratuitement.</p>
+    <div class="grand-src">
+      <div class="src-item"><div class="src-ref">L'Écriture Sainte</div><div class="src-note">Ancien et Nouveau Testament : la Parole de Dieu, « âme de la théologie » (Dei Verbum 24). Traduction liturgique consultable sur aelf.org.</div></div>
+      <div class="src-item"><div class="src-ref">Le Catéchisme de l'Église catholique (CEC, 1992)</div><div class="src-note">L'exposé organique et officiel de toute la foi, promulgué par saint Jean-Paul II : 2 865 paragraphes numérotés, cités ici « CEC § ». Texte intégral sur vatican.va. Sa version condensée en questions-réponses : le Compendium (2005) ; sa version pour les jeunes : YouCat.</div></div>
+      <div class="src-item"><div class="src-ref">Les conciles œcuméniques</div><div class="src-note">De Nicée (325) à Vatican II (1962-1965) : les définitions solennelles de la foi. Textes majeurs cités dans Lumen : Nicée, Constantinople, Éphèse, Chalcédoine, Trente, Vatican I (Dei Filius), Vatican II (Dei Verbum, Lumen gentium, Sacrosanctum Concilium, Gaudium et spes, Dignitatis humanae).</div></div>
+      <div class="src-item"><div class="src-ref">Les encycliques et le magistère pontifical</div><div class="src-note">Cités dans Lumen : Rerum novarum (1891), Humani generis (1950), Evangelii nuntiandi (1975), Redemptor hominis (1979), Laborem exercens (1981), Salvifici doloris (1984), Veritatis splendor (1993), Fides et ratio (1998), Ecclesia de Eucharistia (2003), Deus caritas est (2005), Laudato si' (2015), Amoris laetitia (2016), Gaudete et exsultate (2018), Fratelli tutti (2020). Tous sur vatican.va.</div></div>
+      <div class="src-item"><div class="src-ref">Les Pères et docteurs de l'Église</div><div class="src-note">Ignace d'Antioche, Justin, Augustin, Thomas d'Aquin, Thérèse d'Avila, Jean de la Croix, Thérèse de Lisieux : la tradition vivante qui a porté et pensé la foi.</div></div>
+    </div>
+    <div class="regard" style="margin-top:34px">
+      <div class="eyebrow">Note de méthode</div>
+      <p>Lumen paraphrase et référence : il ne remplace jamais les textes. Le réflexe à acquérir est celui du « retour aux sources » — quand une affirmation vous surprend, vérifiez le paragraphe du CEC ou l'encyclique cités. C'est ainsi que la foi devient adulte : <em>fides quaerens intellectum</em>, la foi qui cherche à comprendre.</p>
+    </div>
+  </main>`;
+}
+
+/* ---------- onboarding : la porte ---------- */
+function ouvrirPorte(){
+  const v = document.createElement("div");
+  v.className = "voile"; v.id = "voile";
+  v.innerHTML = `
+  <div class="porte" role="dialog" aria-modal="true" aria-labelledby="porteTitre">
+    <p class="eyebrow" style="color:var(--grenat)">Avant d'entrer</p>
+    <h2 id="porteTitre">D'où partez-vous ?</h2>
+    <p>L'itinéraire est le même pour tous — mais chaque module comporte un encart adapté à votre point de départ. Vous pourrez changer de chemin à tout moment.</p>
+    ${Object.entries(CHEMINS).map(([k,c])=>`
+      <button class="chemin-opt" onclick="choisirChemin('${k}')">
+        <h4>${c.titre}</h4>
+        <p>${c.desc}</p>
+      </button>`).join("")}
+    <p class="note">Votre choix et votre progression restent sur cet appareil. Rien n'est transmis.</p>
+  </div>`;
+  document.body.appendChild(v);
+  v.addEventListener("click", e=>{ if(e.target===v && ETAT.chemin) v.remove(); });
+}
+function choisirChemin(k){
+  ETAT.chemin = k; sauver();
+  const v = document.getElementById("voile"); if(v) v.remove();
+  rendre();
+}
+
+/* ---------- démarrage ---------- */
+charger();
+rendre();
+if(!ETAT.chemin) ouvrirPorte();
+</script>
+</body>
+</html>
